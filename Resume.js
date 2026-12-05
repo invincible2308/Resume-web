@@ -172,37 +172,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Project Details Modal
     const projectData = {
+        codequest: {
+            tag: 'Open Source • EdTech',
+            title: '⚡ CodeQuest',
+            description:
+                "CodeQuest is an open-source, gamified coding platform. It reimagines developer education through a retro 8-bit arcade aesthetic, complete with chunky pixel borders, the classic 'Press Start 2P' typography, interactive sound synthesis, and immersive RPG progression mechanics.",
+            stack: ['TypeScript', 'CSS', 'JavaScript'],
+            repo: 'https://github.com/invincible2308/CommitCrew'
+        },
         portfolio: {
             tag: 'Web • Portfolio',
             title: 'Personal Resume & Portfolio',
             description:
-                'A dark-themed, responsive portfolio website crafted with semantic HTML5, modern CSS Grid/Flexbox, and vanilla JavaScript. Includes interactive skill & project filters, scroll-reveal animations, animated counters, and a print-ready resume layout.',
+                'A dark-themed, responsive portfolio website crafted with semantic HTML5, modern CSS Grid/Flexbox, and vanilla JavaScript. Includes interactive skill & project filters, scroll-reveal animations, animated counters, and a downloadable PDF resume.',
             stack: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
             repo: 'https://github.com/invincible2308/Resume-web'
-        },
-        'study-ai': {
-            tag: 'AI / ML',
-            title: 'AI Study Assistant',
-            description:
-                'A Python-based study helper designed to summarize lecture notes and generate quick-review flashcards, helping students revise key concepts faster.',
-            stack: ['Python', 'NLP Basics', 'CLI'],
-            repo: 'https://github.com/invincible2308'
-        },
-        'task-tracker': {
-            tag: 'JavaScript',
-            title: 'Interactive Task Tracker',
-            description:
-                'A lightweight productivity web application with priority tags, category filtering, and automatic persistence using browser localStorage.',
-            stack: ['HTML5', 'CSS Grid', 'JavaScript', 'localStorage'],
-            repo: 'https://github.com/invincible2308'
-        },
-        'algo-viz': {
-            tag: 'Algorithms',
-            title: 'Sorting Algorithm Visualizer',
-            description:
-                'An educational browser tool that animates Bubble, Selection, and Insertion Sort step-by-step using async/await and adjustable animation speeds.',
-            stack: ['JavaScript', 'Async/Await', 'CSS Flexbox'],
-            repo: 'https://github.com/invincible2308'
         }
     };
 
@@ -253,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     if (copyEmailBtn) {
         copyEmailBtn.addEventListener('click', async () => {
-            const email = copyEmailBtn.getAttribute('data-email') || 'sameer@example.com';
+            const email = copyEmailBtn.getAttribute('data-email') || 'sameerkumariit21@gmail.com';
             try {
                 await navigator.clipboard.writeText(email);
                 showToast(`Copied ${email} to clipboard!`);

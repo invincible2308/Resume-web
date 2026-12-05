@@ -16,11 +16,12 @@ A modern, dark-themed personal portfolio and resume website built with **HTML5**
 
 ```text
 Resume-web/
-├── index.html      # Entry redirect to Resume.html (for GitHub Pages)
-├── Resume.html     # Main portfolio and resume markup
-├── Resume.css      # Dark/purple theme, responsive layout, and print styles
-├── Resume.js       # Scroll animations, filters, modal, counters, and form logic
-└── README.md       # Project documentation
+├── index.html                # Entry redirect to Resume.html (for GitHub Pages)
+├── Resume.html               # Main portfolio and resume markup
+├── Resume.css                # Dark/purple theme, responsive layout, and print styles
+├── Resume.js                 # Scroll animations, filters, modal, counters, and form logic
+├── Sameer_Kumar_Resume.pdf   # Downloadable ATS-friendly resume PDF
+└── README.md                 # Project documentation
 ```
 
 ## Getting Started
