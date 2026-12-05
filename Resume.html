@@ -1,210 +1,451 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sameer Kumar</title>
+    <meta name="description" content="Sameer Kumar — 1st Year CSE (AI/ML) Student & Web Developer Portfolio">
+    <title>Sameer Kumar — Portfolio &amp; Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Resume.css">
-    
-
 </head>
+
 <body>
+    <!-- Ambient background glow -->
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-    <div class="navbar">
-        <div class="logo">
-            "Sameer Kumar"<span>.</span>
-        </div>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#experience">Experience</a>
-            <a href="#contact">Contact</a>
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <a href="#home" class="logo">
+            Sameer Kumar<span>.</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#contact" class="nav-link">Contact</a>
         </nav>
-        <a href="#contact" class="hirebtn">Fire me</a>
-    </div>
-    <div id="home" class="main">
-        <div class="main-content">
-            <p class="small-title">STUDENT</p>
-            <h1>
-                "Building digital"
-                <span>EXPERIENCE</span>
-                that matters.
-            </h1>
-            <p class="main-description">
-                "I'm Sameer Kumar, a student focused on building scalable products, beautiful interfaces and meaningful digital experiences."
-            </p>
-            <div class="main-buttons">
-                <a href="#projects" class="primary-btn">View my work </a>
-                <a href="#contact" class="secondary-btn"> Contact me </a>
-            </div>
 
-            <div class="socials">
-                <a href="#">Github</a>
-                <a href="#">Linkedin</a>
-                <a href="#">Twitter</a>
-            </div>
+        <div class="nav-right">
+            <a href="#contact" class="hirebtn">Hire Me</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
 
-
-        </div>
-
-        <div class="main-image">
-            <div class="image-circle">
-                <div class="avatar"> AM </div>
-            </div>
-        </div>
-
-        <div class="floating-card">
-            <strong> 1st Year </strong>
-            <span> student </span>
-        </div>
-    </div>
-
-    <div class="stats">
-        <div class="stat">
-            <h2>5+</h2>
-            <p> Projects Completed </p>
-        </div>
-        <div class="stat">
-            <h2>0k+</h2>
-            <p>Users Served</p>
-        </div>
-        <div class="stat">
-            <h2> 0 </h2>
-            <p> Awards Won </p>
-        </div>
-        <div class="stat">
-            <h2>0</h2>
-            <p> Technologies </p>
-        </div>
-    </div>
-    <div id="about" class="section">
-        <div class="section-title">
-            <p> ABOUT ME </p>
-            <h2> Turning ideas into real products. </h2>
-        </div>
-        <div class="about-container">
-            <div class="about-text">
-                <p>
-                    "I'm a student who loves solving complex problems and turning ideas into simple, intuitive products.
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="main">
+            <div class="main-content reveal">
+                <p class="small-title">STUDENT &bull; CSE (AI/ML)</p>
+                <h1>
+                    Building digital
+                    <span>EXPERIENCE</span>
+                    that matters.
+                </h1>
+                <p class="main-description">
+                    I'm Sameer Kumar, a 1st-year Computer Science (AI/ML) student focused on building scalable products, clean interfaces, and meaningful digital experiences.
                 </p>
-                <p>
-                    "My work focuses on frontend development, backend systems, cloud infrastructure and product engineering.""
 
-                </p>
-                <a href="#" class="primary-btn"> Download Resume </a>
-            </div>
-            <div class="about-details">
-                <div class="detail">
-                    <span> Name </span>
-                    <strong> Sameer Kumar</strong>
+                <div class="main-buttons">
+                    <a href="#projects" class="primary-btn">View My Work</a>
+                    <a href="#contact" class="secondary-btn">Contact Me</a>
                 </div>
-                <div class="detail">
-                    <span> Location </span>
-                    <strong> Banglore, India </strong>
-                </div>
-                <div class="detail">
-                    <span> Email </span>
-                    <strong> sameer@example.com </strong>
-                </div>
-                <div class="detail">
-                    <span> Availability </span>
-                    <strong> Open to go home </strong>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div id="skills" class="section skills-section">
-        <div class="section-title">
-            <p> MY SKILLS </p>
-            <h2> Technologies I work with </h2>
-        </div>
-        <div class="skills-container">
-            <div class="skill">
-                <div class="skill-top">
-                    <strong> HTML </strong>
-                    <span> 100% </span>
-                </div>
-                <div class="progress">
-                    <div class="progress-fill html"></div>
-                </div>
-            </div>
-            <div class="skill">
-                <div class="skill-top">
-                    <strong> HTML </strong>
-                    <span> 90% </span>
-                </div>
-                <div class="progress">
-                    <div class="progress-fill html"></div>
-                </div>
-            </div>
-            <div class="skill">
-                <div class="skill-top">
-                    <strong> Java-script </strong>
-                    <span> 1% </span>
-                </div>
-                <div class="progress">
-                    <div class="progress-fill html"></div>
-                </div>
-            </div>
-            <div class="skill">
-                <div class="skill-top">
-                    <strong> React </strong>
-                    <span> 0% </span>
-                </div>
-                <div class="progress">
-                    <div class="progress-fill html"></div>
+
+                <div class="socials">
+                    <a href="https://github.com/invincible2308" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+                        GitHub
+                    </a>
+                    <a href="#contact" aria-label="LinkedIn Profile">
+                        LinkedIn
+                    </a>
+                    <a href="#contact" aria-label="Twitter Profile">
+                        Twitter
+                    </a>
                 </div>
             </div>
 
-        </div>
-    </div>
+            <div class="main-image reveal">
+                <div class="image-circle">
+                    <div class="avatar">SK</div>
+                </div>
+                <div class="floating-card">
+                    <strong>1st Year</strong>
+                    <span>CSE (AI/ML) Student</span>
+                </div>
+            </div>
+        </section>
 
+        <!-- Stats Bar -->
+        <section class="stats" aria-label="Key Highlights">
+            <div class="stat">
+                <h2 class="counter" data-target="5" data-suffix="+">0</h2>
+                <p>Projects Completed</p>
+            </div>
+            <div class="stat">
+                <h2 class="counter" data-target="6" data-suffix="+">0</h2>
+                <p>Technologies</p>
+            </div>
+            <div class="stat">
+                <h2>1st Year</h2>
+                <p>B.Tech CSE (AI/ML)</p>
+            </div>
+            <div class="stat">
+                <h2 class="counter" data-target="100" data-suffix="%">0</h2>
+                <p>Curiosity &amp; Drive</p>
+            </div>
+        </section>
 
-    <!--projects wala section nahi aa raha puch lena-->
+        <!-- About Section -->
+        <section id="about" class="section reveal">
+            <div class="section-title">
+                <p>ABOUT ME</p>
+                <h2>Turning ideas into real products.</h2>
+            </div>
 
-    <div id="experience" class="section experience-section">
-        <div class="section-title">
-            <p> EXPERIENCE😭 </p>
-            <h2> MY JOURNEY </h2>
-        </div>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-year"> Present-2030 </div>
-                <div class="timeline-content">
-                    <h3> COLLEGE STUDENT </h3>
-                    <h4> 1st Year Student </h4>
+            <div class="about-container">
+                <div class="about-text">
                     <p>
-                        CSE(AI/ML)
+                        I'm a Computer Science (AI &amp; ML) undergraduate who loves solving complex problems and turning ideas into simple, intuitive products.
                     </p>
+                    <p>
+                        My work focuses on frontend web development, core programming fundamentals, and exploring artificial intelligence and machine learning systems.
+                    </p>
+                    <div class="about-actions">
+                        <button type="button" class="primary-btn" id="printResumeBtn">Download Resume</button>
+                        <button type="button" class="outline-btn" id="copyEmailBtn" data-email="sameer@example.com">Copy Email</button>
+                    </div>
+                </div>
+
+                <div class="about-details">
+                    <div class="detail">
+                        <span>Name</span>
+                        <strong>Sameer Kumar</strong>
+                    </div>
+                    <div class="detail">
+                        <span>Location</span>
+                        <strong>Bangalore, India</strong>
+                    </div>
+                    <div class="detail">
+                        <span>Degree</span>
+                        <strong>B.Tech CSE (AI/ML)</strong>
+                    </div>
+                    <div class="detail">
+                        <span>Email</span>
+                        <strong>sameer@example.com</strong>
+                    </div>
+                    <div class="detail">
+                        <span>Availability</span>
+                        <strong class="status-badge">Open to Opportunities</strong>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-    </div>
+        <!-- Skills Section -->
+        <section id="skills" class="section skills-section reveal">
+            <div class="section-header-row">
+                <div class="section-title">
+                    <p>MY SKILLS</p>
+                    <h2>Technologies I work with</h2>
+                </div>
 
+                <div class="filter-tabs" role="tablist" aria-label="Filter skills by category">
+                    <button class="filter-btn active" data-skill-filter="all" type="button">All</button>
+                    <button class="filter-btn" data-skill-filter="frontend" type="button">Frontend</button>
+                    <button class="filter-btn" data-skill-filter="core" type="button">AI / ML &amp; Core</button>
+                    <button class="filter-btn" data-skill-filter="tools" type="button">Tools</button>
+                </div>
+            </div>
+
+            <div class="skills-container">
+                <div class="skill" data-category="frontend">
+                    <div class="skill-top">
+                        <strong>HTML5</strong>
+                        <span>95%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" data-width="95%"></div>
+                    </div>
+                </div>
+
+                <div class="skill" data-category="frontend">
+                    <div class="skill-top">
+                        <strong>CSS3 &amp; Responsive Design</strong>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" data-width="90%"></div>
+                    </div>
+                </div>
+
+                <div class="skill" data-category="frontend">
+                    <div class="skill-top">
+                        <strong>JavaScript (ES6+)</strong>
+                        <span>65%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" data-width="65%"></div>
+                    </div>
+                </div>
+
+                <div class="skill" data-category="frontend">
+                    <div class="skill-top">
+                        <strong>React (Learning)</strong>
+                        <span>30%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" data-width="30%"></div>
+                    </div>
+                </div>
+
+                <div class="skill" data-category="core">
+                    <div class="skill-top">
+                        <strong>Python</strong>
+                        <span>80%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" data-width="80%"></div>
+                    </div>
+                </div>
+
+                <div class="skill" data-category="core">
+                    <div class="skill-top">
+                        <strong>C / C++ &amp; Problem Solving</strong>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" data-width="75%"></div>
+                    </div>
+                </div>
+
+                <div class="skill" data-category="core">
+                    <div class="skill-top">
+                        <strong>AI / ML Fundamentals</strong>
+                        <span>45%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" data-width="45%"></div>
+                    </div>
+                </div>
+
+                <div class="skill" data-category="tools">
+                    <div class="skill-top">
+                        <strong>Git &amp; GitHub</strong>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-fill" data-width="85%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section reveal">
+            <div class="section-header-row">
+                <div class="section-title">
+                    <p>PORTFOLIO</p>
+                    <h2>Featured Projects</h2>
+                </div>
+
+                <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+                    <button class="filter-btn active" data-project-filter="all" type="button">All</button>
+                    <button class="filter-btn" data-project-filter="web" type="button">Web</button>
+                    <button class="filter-btn" data-project-filter="ai" type="button">AI / ML</button>
+                    <button class="filter-btn" data-project-filter="js" type="button">JavaScript</button>
+                </div>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card" data-category="web js">
+                    <div class="project-top">
+                        <span class="project-tag">Web &bull; Portfolio</span>
+                        <a href="https://github.com/invincible2308/Resume-web" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Resume-web on GitHub">GitHub &nearr;</a>
+                    </div>
+                    <h3>Personal Resume &amp; Portfolio</h3>
+                    <p>A dark-themed, responsive portfolio website built with semantic HTML, modern CSS, and vanilla JavaScript featuring scroll animations and interactive filters.</p>
+                    <div class="tech-stack">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <button type="button" class="card-detail-btn" data-project="portfolio">View Details</button>
+                </article>
+
+                <article class="project-card" data-category="ai">
+                    <div class="project-top">
+                        <span class="project-tag">AI / ML</span>
+                        <a href="https://github.com/invincible2308" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View AI Study Assistant on GitHub">GitHub &nearr;</a>
+                    </div>
+                    <h3>AI Study Assistant</h3>
+                    <p>A Python-based study helper that summarizes lecture notes and generates practice flashcards to streamline exam preparation.</p>
+                    <div class="tech-stack">
+                        <span>Python</span>
+                        <span>NLP Basics</span>
+                        <span>CLI</span>
+                    </div>
+                    <button type="button" class="card-detail-btn" data-project="study-ai">View Details</button>
+                </article>
+
+                <article class="project-card" data-category="web js">
+                    <div class="project-top">
+                        <span class="project-tag">JavaScript</span>
+                        <a href="https://github.com/invincible2308" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Task Tracker on GitHub">GitHub &nearr;</a>
+                    </div>
+                    <h3>Interactive Task Tracker</h3>
+                    <p>A clean productivity web app with priority tags, category filters, and persistent browser storage using localStorage.</p>
+                    <div class="tech-stack">
+                        <span>HTML5</span>
+                        <span>CSS Grid</span>
+                        <span>localStorage</span>
+                    </div>
+                    <button type="button" class="card-detail-btn" data-project="task-tracker">View Details</button>
+                </article>
+
+                <article class="project-card" data-category="js ai">
+                    <div class="project-top">
+                        <span class="project-tag">Algorithms</span>
+                        <a href="https://github.com/invincible2308" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Algorithm Visualizer on GitHub">GitHub &nearr;</a>
+                    </div>
+                    <h3>Sorting Algorithm Visualizer</h3>
+                    <p>Interactive browser visualizer demonstrating Bubble, Selection, and Insertion Sort step-by-step with adjustable speed controls.</p>
+                    <div class="tech-stack">
+                        <span>JavaScript</span>
+                        <span>Async/Await</span>
+                        <span>CSS Flexbox</span>
+                    </div>
+                    <button type="button" class="card-detail-btn" data-project="algo-viz">View Details</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Experience & Education Section -->
+        <section id="experience" class="section experience-section reveal">
+            <div class="section-title">
+                <p>EXPERIENCE &amp; EDUCATION</p>
+                <h2>My Journey</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">Present &ndash; 2030</div>
+                    <div class="timeline-content">
+                        <h3>B.Tech in Computer Science &amp; Engineering (AI/ML)</h3>
+                        <h4>1st Year Undergraduate &bull; Bangalore, India</h4>
+                        <p>
+                            Building a strong foundation in programming, data structures, mathematics, and artificial intelligence while shipping personal web projects.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2026 &ndash; Present</div>
+                    <div class="timeline-content">
+                        <h3>Web Development &amp; Open Source</h3>
+                        <h4>Self-Driven Projects</h4>
+                        <p>
+                            Designing and developing responsive interfaces with HTML, CSS, and JavaScript, and learning modern frontend workflows with Git and GitHub.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section reveal">
+            <div class="section-title">
+                <p>GET IN TOUCH</p>
+                <h2>Let's build something together.</h2>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <p class="contact-intro">
+                        Whether you have a project idea, want to collaborate on hackathons, or just want to say hi, feel free to drop a message.
+                    </p>
+
+                    <div class="contact-cards">
+                        <div class="contact-card">
+                            <span>Email</span>
+                            <strong>sameer@example.com</strong>
+                        </div>
+                        <div class="contact-card">
+                            <span>Location</span>
+                            <strong>Bangalore, India</strong>
+                        </div>
+                        <div class="contact-card">
+                            <span>GitHub</span>
+                            <a href="https://github.com/invincible2308" target="_blank" rel="noopener noreferrer">github.com/invincible2308</a>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="e.g. Alex Mercer" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="alex@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Tell me about your project or opportunity..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="primary-btn submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
     <footer>
         <div class="footer-logo">
-            "Sameer Kumar"<span>.</span>
+            Sameer Kumar<span>.</span>
         </div>
-        <p> Designed and built with HTML+CSS </p>
+        <p>Designed &amp; built with HTML, CSS &amp; JavaScript</p>
         <div class="footer-links">
-            <a href="#home"> Home </a>
-            <a href="#projects"> Projects </a>
-            <a href="#contact"> Contact </a>
+            <a href="#home">Home</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
         </div>
     </footer>
 
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
 
+    <!-- Project Details Modal -->
+    <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal-card">
+            <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+            <span class="project-tag" id="modalTag"></span>
+            <h3 id="modalTitle"></h3>
+            <p id="modalDescription"></p>
+            <div class="tech-stack" id="modalStack"></div>
+            <div class="modal-actions">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="primary-btn" id="modalRepoLink">View on GitHub</a>
+            </div>
+        </div>
+    </div>
 
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    
-
-
-
-
-
-    
+    <script src="Resume.js"></script>
 </body>
+
 </html>
