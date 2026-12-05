@@ -4,36 +4,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sameer Kumar — 1st Year CSE (AI/ML) Student & Web Developer Portfolio">
-    <title>Sameer Kumar — Portfolio &amp; Resume</title>
+    <meta name="description" content="Sameer Kumar — B.Tech CSE (AI/ML) Student at Mirai School of Technology | Interactive Portfolio & Resume">
+    <title>Sameer Kumar — Interactive Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Resume.css">
 </head>
 
-<body>
-    <!-- Ambient background glow -->
+<body data-theme="violet">
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Custom Cursor (desktop) -->
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+    <!-- Ambient Glows -->
     <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
     <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
     <!-- Navigation -->
     <header class="navbar" id="navbar">
-        <a href="#home" class="logo">
-            Sameer Kumar<span>.</span>
+        <a href="#home" class="logo magnetic">
+            Sameer<span class="serif-dot">.</span>
         </a>
 
         <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-            <a href="#home" class="nav-link active">Home</a>
-            <a href="#about" class="nav-link">About</a>
-            <a href="#skills" class="nav-link">Skills</a>
-            <a href="#projects" class="nav-link">Projects</a>
-            <a href="#experience" class="nav-link">Experience</a>
-            <a href="#contact" class="nav-link">Contact</a>
+            <a href="#home" class="nav-link active" data-chapter="01 / HERO">Home</a>
+            <a href="#about" class="nav-link" data-chapter="02 / ABOUT">About</a>
+            <a href="#skills" class="nav-link" data-chapter="03 / SKILLS">Skills</a>
+            <a href="#projects" class="nav-link" data-chapter="04 / WORK">Projects</a>
+            <a href="#experience" class="nav-link" data-chapter="05 / JOURNEY">Journey</a>
+            <a href="#contact" class="nav-link" data-chapter="06 / CONTACT">Contact</a>
         </nav>
 
         <div class="nav-right">
-            <a href="#contact" class="hirebtn">Hire Me</a>
+            <a href="Sameer_Kumar_Resume.pdf" download="Sameer_Kumar_Resume.pdf" class="hirebtn magnetic">Resume PDF &darr;</a>
             <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
                 <span></span>
                 <span></span>
@@ -43,209 +50,253 @@
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section id="home" class="main">
-            <div class="main-content reveal">
-                <p class="small-title">STUDENT &bull; CSE (AI/ML)</p>
-                <h1>
-                    Building digital
-                    <span>EXPERIENCE</span>
-                    that matters.
-                </h1>
-                <p class="main-description">
-                    I'm Sameer Kumar, a 1st-year Computer Science (AI/ML) student focused on building scalable products, clean interfaces, and meaningful digital experiences.
-                </p>
+        <!-- 01. Hero Section with Interactive Canvas + Orbital System -->
+        <section id="home" class="hero" data-chapter="01 / HERO">
+            <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
 
-                <div class="main-buttons">
-                    <a href="#projects" class="primary-btn">View My Work</a>
-                    <a href="#contact" class="secondary-btn">Contact Me</a>
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <div class="status-pill hero-stagger">
+                        <span class="pulse-dot"></span>
+                        <span>Open to Internships &amp; Hackathons</span>
+                    </div>
+
+                    <h1 class="hero-title hero-stagger">
+                        Building digital
+                        <span class="serif-italic gradient-text">experiences</span>
+                        that matter.
+                    </h1>
+
+                    <p class="hero-description hero-stagger">
+                        I'm <strong>Sameer Kumar</strong>, a 1st-year B.Tech CSE (AI/ML) student at
+                        <strong>Mirai School of Technology</strong> crafting interactive web products,
+                        gamified tools, and intelligent systems.
+                    </p>
+
+                    <div class="hero-actions hero-stagger">
+                        <a href="#projects" class="primary-btn magnetic">
+                            <span>Explore Work</span>
+                            <span class="btn-arrow">&rarr;</span>
+                        </a>
+                        <a href="Sameer_Kumar_Resume.pdf" download="Sameer_Kumar_Resume.pdf" class="secondary-btn magnetic">
+                            <span>Download Resume</span>
+                        </a>
+                    </div>
+
+                    <div class="socials hero-stagger">
+                        <a href="https://github.com/invincible2308" target="_blank" rel="noopener noreferrer" class="social-pill magnetic">GitHub &nearr;</a>
+                        <a href="https://www.linkedin.com/in/sameer-kumar-872aab284/" target="_blank" rel="noopener noreferrer" class="social-pill magnetic">LinkedIn &nearr;</a>
+                        <a href="https://leetcode.com/u/sameer2308/" target="_blank" rel="noopener noreferrer" class="social-pill magnetic">LeetCode &nearr;</a>
+                    </div>
                 </div>
 
-                <div class="socials">
-                    <a href="https://github.com/invincible2308" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
-                        GitHub
-                    </a>
-                    <a href="https://www.linkedin.com/in/sameer-kumar-872aab284/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-                        LinkedIn
-                    </a>
-                    <a href="https://leetcode.com/u/sameer2308/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode Profile">
-                        LeetCode
-                    </a>
-                </div>
-            </div>
+                <!-- Loopsii-inspired Orbital System -->
+                <div class="hero-orbital hero-stagger">
+                    <div class="orbit-ring orbit-outer">
+                        <span class="orbit-node node-1">Python</span>
+                        <span class="orbit-node node-2">C++</span>
+                        <span class="orbit-node node-3">AI / ML</span>
+                    </div>
+                    <div class="orbit-ring orbit-inner">
+                        <span class="orbit-node node-4">TypeScript</span>
+                        <span class="orbit-node node-5">JavaScript</span>
+                    </div>
+                    <div class="core-avatar tilt-card">
+                        <span class="core-initials">SK</span>
+                        <span class="core-sub">CSE &bull; AI/ML</span>
+                    </div>
 
-            <div class="main-image reveal">
-                <div class="image-circle">
-                    <div class="avatar">SK</div>
-                </div>
-                <div class="floating-card">
-                    <strong>1st Year</strong>
-                    <span>CSE (AI/ML) Student</span>
+                    <div class="floating-badge badge-top">
+                        <strong>2026&ndash;2030</strong>
+                        <span>Mirai School of Tech</span>
+                    </div>
+                    <div class="floating-badge badge-bottom">
+                        <strong>1st Year</strong>
+                        <span>Builder &amp; Learner</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Stats Bar -->
-        <section class="stats" aria-label="Key Highlights">
-            <div class="stat">
-                <h2 class="counter" data-target="2" data-suffix="+">0</h2>
-                <p>Featured Projects</p>
+        <!-- Kinetic Infinite Marquee -->
+        <div class="marquee-wrap" aria-hidden="true">
+            <div class="marquee-track">
+                <span>OPEN TO INTERNSHIPS &amp; HACKATHONS</span>
+                <span class="dot">&bull;</span>
+                <span>B.TECH CSE (AI / ML)</span>
+                <span class="dot">&bull;</span>
+                <span>MIRAI SCHOOL OF TECHNOLOGY</span>
+                <span class="dot">&bull;</span>
+                <span>PYTHON &bull; C++ &bull; JAVASCRIPT &bull; TYPESCRIPT</span>
+                <span class="dot">&bull;</span>
+                <span>HTML5 &bull; CSS3 &bull; GIT &amp; GITHUB</span>
+                <span class="dot">&bull;</span>
+                <span>OPEN TO INTERNSHIPS &amp; HACKATHONS</span>
+                <span class="dot">&bull;</span>
+                <span>B.TECH CSE (AI / ML)</span>
+                <span class="dot">&bull;</span>
+                <span>MIRAI SCHOOL OF TECHNOLOGY</span>
+                <span class="dot">&bull;</span>
+                <span>PYTHON &bull; C++ &bull; JAVASCRIPT &bull; TYPESCRIPT</span>
+                <span class="dot">&bull;</span>
             </div>
-            <div class="stat">
-                <h2 class="counter" data-target="8" data-suffix="+">0</h2>
-                <p>Technologies</p>
-            </div>
-            <div class="stat">
-                <h2>2026&ndash;2030</h2>
-                <p>Mirai School of Technology</p>
-            </div>
-            <div class="stat">
-                <h2 class="counter" data-target="100" data-suffix="%">0</h2>
-                <p>Curiosity &amp; Drive</p>
-            </div>
-        </section>
+        </div>
 
-        <!-- About Section -->
-        <section id="about" class="section reveal">
-            <div class="section-title">
-                <p>ABOUT ME</p>
-                <h2>Turning ideas into real products.</h2>
+        <!-- 02. About Bento Section -->
+        <section id="about" class="section" data-chapter="02 / ABOUT">
+            <div class="section-header">
+                <span class="chapter-tag">02 / ABOUT ME</span>
+                <h2>Turning <span class="serif-italic gradient-text">ideas</span> into interactive products.</h2>
             </div>
 
-            <div class="about-container">
-                <div class="about-text">
+            <div class="bento-grid">
+                <div class="bento-card bento-bio tilt-card spotlight-card">
+                    <h3>Who I Am</h3>
                     <p>
-                        I'm a Computer Science (AI &amp; ML) undergraduate who loves solving complex problems and turning ideas into simple, intuitive products.
+                        I'm a Computer Science (AI &amp; ML) undergraduate at <strong>Mirai School of Technology</strong> in Bangalore, India. I love solving complex problems and turning raw ideas into expressive, intuitive software.
                     </p>
                     <p>
-                        My work focuses on frontend web development, core programming fundamentals, and exploring artificial intelligence and machine learning systems.
+                        Right now, I'm focused on frontend engineering, C++ &amp; Python problem solving on LeetCode, and building open-source developer tools like <strong>&#9889; CodeQuest</strong>.
                     </p>
                     <div class="about-actions">
-                        <a href="Sameer_Kumar_Resume.pdf" download="Sameer_Kumar_Resume.pdf" class="primary-btn">Download Resume</a>
-                        <button type="button" class="outline-btn" id="copyEmailBtn" data-email="sameerkumariit21@gmail.com">Copy Email</button>
+                        <a href="Sameer_Kumar_Resume.pdf" download="Sameer_Kumar_Resume.pdf" class="primary-btn magnetic">Download PDF Resume</a>
+                        <button type="button" class="outline-btn magnetic" id="copyEmailBtn" data-email="sameerkumariit21@gmail.com">Copy Email</button>
                     </div>
                 </div>
 
-                <div class="about-details">
-                    <div class="detail">
-                        <span>Name</span>
-                        <strong>Sameer Kumar</strong>
+                <div class="bento-card bento-details tilt-card spotlight-card">
+                    <h3>Quick Snapshot</h3>
+                    <div class="detail-list">
+                        <div class="detail-row">
+                            <span>Name</span>
+                            <strong>Sameer Kumar</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>College</span>
+                            <strong>Mirai School of Technology</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Batch</span>
+                            <strong>2026 &ndash; 2030 (CSE AI/ML)</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Location</span>
+                            <strong>Bangalore, India</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Email</span>
+                            <strong>sameerkumariit21@gmail.com</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>Status</span>
+                            <strong class="status-live">Open to Internships &amp; Hackathons</strong>
+                        </div>
                     </div>
-                    <div class="detail">
-                        <span>College</span>
-                        <strong>Mirai School of Technology</strong>
-                    </div>
-                    <div class="detail">
-                        <span>Location</span>
-                        <strong>Bangalore, India</strong>
-                    </div>
-                    <div class="detail">
-                        <span>Degree</span>
-                        <strong>B.Tech CSE (AI/ML) &bull; 2026&ndash;2030</strong>
-                    </div>
-                    <div class="detail">
-                        <span>Email</span>
-                        <strong>sameerkumariit21@gmail.com</strong>
-                    </div>
-                    <div class="detail">
-                        <span>Availability</span>
-                        <strong class="status-badge">Open to Internships &amp; Hackathons</strong>
-                    </div>
+                </div>
+
+                <div class="bento-card bento-stat tilt-card spotlight-card">
+                    <span class="stat-num counter" data-target="8" data-suffix="+">0</span>
+                    <span class="stat-label">Core Technologies</span>
+                </div>
+
+                <div class="bento-card bento-stat tilt-card spotlight-card">
+                    <span class="stat-num counter" data-target="100" data-suffix="%">0</span>
+                    <span class="stat-label">Curiosity &amp; Execution</span>
                 </div>
             </div>
         </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="section skills-section reveal">
+        <!-- 03. Skills Section -->
+        <section id="skills" class="section" data-chapter="03 / SKILLS">
             <div class="section-header-row">
-                <div class="section-title">
-                    <p>MY SKILLS</p>
-                    <h2>Technologies I work with</h2>
+                <div class="section-header">
+                    <span class="chapter-tag">03 / TECH STACK</span>
+                    <h2>Tools &amp; <span class="serif-italic gradient-text">technologies</span> I build with.</h2>
                 </div>
 
-                <div class="filter-tabs" role="tablist" aria-label="Filter skills by category">
+                <div class="filter-tabs" role="tablist" aria-label="Filter skills">
                     <button class="filter-btn active" data-skill-filter="all" type="button">All</button>
                     <button class="filter-btn" data-skill-filter="frontend" type="button">Frontend</button>
-                    <button class="filter-btn" data-skill-filter="core" type="button">AI / ML &amp; Core</button>
+                    <button class="filter-btn" data-skill-filter="core" type="button">AI/ML &amp; Core</button>
                     <button class="filter-btn" data-skill-filter="tools" type="button">Tools</button>
                 </div>
             </div>
 
-            <div class="skills-container">
-                <div class="skill" data-category="frontend">
+            <div class="skills-grid">
+                <div class="skill-card tilt-card spotlight-card" data-category="frontend">
                     <div class="skill-top">
                         <strong>HTML5</strong>
-                        <span>95%</span>
+                        <span class="mono">95%</span>
                     </div>
                     <div class="progress">
                         <div class="progress-fill" data-width="95%"></div>
                     </div>
                 </div>
 
-                <div class="skill" data-category="frontend">
+                <div class="skill-card tilt-card spotlight-card" data-category="frontend">
                     <div class="skill-top">
-                        <strong>CSS3 &amp; Responsive Design</strong>
-                        <span>90%</span>
+                        <strong>CSS3 &amp; Animations</strong>
+                        <span class="mono">90%</span>
                     </div>
                     <div class="progress">
                         <div class="progress-fill" data-width="90%"></div>
                     </div>
                 </div>
 
-                <div class="skill" data-category="frontend">
+                <div class="skill-card tilt-card spotlight-card" data-category="frontend">
                     <div class="skill-top">
                         <strong>JavaScript (ES6+)</strong>
-                        <span>75%</span>
+                        <span class="mono">78%</span>
                     </div>
                     <div class="progress">
-                        <div class="progress-fill" data-width="75%"></div>
+                        <div class="progress-fill" data-width="78%"></div>
                     </div>
                 </div>
 
-                <div class="skill" data-category="core">
+                <div class="skill-card tilt-card spotlight-card" data-category="core">
                     <div class="skill-top">
                         <strong>Python</strong>
-                        <span>80%</span>
+                        <span class="mono">82%</span>
                     </div>
                     <div class="progress">
-                        <div class="progress-fill" data-width="80%"></div>
+                        <div class="progress-fill" data-width="82%"></div>
                     </div>
                 </div>
 
-                <div class="skill" data-category="core">
+                <div class="skill-card tilt-card spotlight-card" data-category="core">
                     <div class="skill-top">
                         <strong>C++ &amp; DSA</strong>
-                        <span>75%</span>
+                        <span class="mono">75%</span>
                     </div>
                     <div class="progress">
                         <div class="progress-fill" data-width="75%"></div>
                     </div>
                 </div>
 
-                <div class="skill" data-category="core">
+                <div class="skill-card tilt-card spotlight-card" data-category="core">
                     <div class="skill-top">
                         <strong>AI / ML Fundamentals</strong>
-                        <span>55%</span>
+                        <span class="mono">55%</span>
                     </div>
                     <div class="progress">
                         <div class="progress-fill" data-width="55%"></div>
                     </div>
                 </div>
 
-                <div class="skill" data-category="tools">
+                <div class="skill-card tilt-card spotlight-card" data-category="tools">
                     <div class="skill-top">
                         <strong>Git &amp; GitHub</strong>
-                        <span>85%</span>
+                        <span class="mono">85%</span>
                     </div>
                     <div class="progress">
                         <div class="progress-fill" data-width="85%"></div>
                     </div>
                 </div>
 
-                <div class="skill" data-category="tools">
+                <div class="skill-card tilt-card spotlight-card" data-category="tools">
                     <div class="skill-top">
                         <strong>VS Code</strong>
-                        <span>90%</span>
+                        <span class="mono">90%</span>
                     </div>
                     <div class="progress">
                         <div class="progress-fill" data-width="90%"></div>
@@ -254,121 +305,131 @@
             </div>
         </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="section reveal">
+        <!-- 04. Featured Projects -->
+        <section id="projects" class="section" data-chapter="04 / WORK">
             <div class="section-header-row">
-                <div class="section-title">
-                    <p>PORTFOLIO</p>
-                    <h2>Featured Projects</h2>
+                <div class="section-header">
+                    <span class="chapter-tag">04 / SELECTED WORK</span>
+                    <h2>Featured <span class="serif-italic gradient-text">projects</span>.</h2>
                 </div>
 
-                <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+                <div class="filter-tabs" role="tablist" aria-label="Filter projects">
                     <button class="filter-btn active" data-project-filter="all" type="button">All</button>
+                    <button class="filter-btn" data-project-filter="edtech" type="button">EdTech</button>
                     <button class="filter-btn" data-project-filter="web" type="button">Web</button>
-                    <button class="filter-btn" data-project-filter="ai" type="button">AI / ML</button>
-                    <button class="filter-btn" data-project-filter="js" type="button">JavaScript</button>
                 </div>
             </div>
 
             <div class="projects-grid">
-                <article class="project-card" data-category="web js">
+                <article class="project-card tilt-card spotlight-card" data-category="edtech web">
                     <div class="project-top">
                         <span class="project-tag">Open Source &bull; EdTech</span>
-                        <a href="https://github.com/invincible2308/CommitCrew" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View CodeQuest on GitHub">GitHub &nearr;</a>
+                        <a href="https://github.com/invincible2308/CommitCrew" target="_blank" rel="noopener noreferrer" class="project-link magnetic">GitHub &nearr;</a>
                     </div>
                     <h3>&#9889; CodeQuest</h3>
-                    <p>An open-source, gamified coding platform that reimagines developer education through a retro 8-bit arcade aesthetic, chunky pixel borders, &#39;Press Start 2P&#39; typography, interactive sound synthesis, and RPG progression mechanics.</p>
+                    <p>
+                        CodeQuest is an open-source, gamified coding platform. It reimagines developer education through a retro 8-bit arcade aesthetic, complete with chunky pixel borders, &#39;Press Start 2P&#39; typography, interactive sound synthesis, and immersive RPG progression mechanics.
+                    </p>
                     <div class="tech-stack">
                         <span>TypeScript</span>
                         <span>CSS</span>
                         <span>JavaScript</span>
                     </div>
-                    <button type="button" class="card-detail-btn" data-project="codequest">View Details</button>
+                    <button type="button" class="card-detail-btn magnetic" data-project="codequest">Inspect Project &rarr;</button>
                 </article>
 
-                <article class="project-card" data-category="web js">
+                <article class="project-card tilt-card spotlight-card" data-category="web">
                     <div class="project-top">
-                        <span class="project-tag">Web &bull; Portfolio</span>
-                        <a href="https://github.com/invincible2308/Resume-web" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Resume-web on GitHub">GitHub &nearr;</a>
+                        <span class="project-tag">Portfolio &bull; Motion UI</span>
+                        <a href="https://github.com/invincible2308/Resume-web" target="_blank" rel="noopener noreferrer" class="project-link magnetic">GitHub &nearr;</a>
                     </div>
-                    <h3>Personal Resume &amp; Portfolio</h3>
-                    <p>A dark-themed, responsive portfolio website built with semantic HTML, modern CSS, and vanilla JavaScript featuring scroll animations, interactive filters, and a downloadable PDF resume.</p>
+                    <h3>Interactive Portfolio &amp; Resume</h3>
+                    <p>
+                        A motion-driven personal portfolio powered by GSAP ScrollTrigger, Lenis smooth scrolling, an interactive particle-ripple hero canvas, 3D tilt cards, and a downloadable ATS-friendly PDF resume.
+                    </p>
                     <div class="tech-stack">
                         <span>HTML5</span>
                         <span>CSS3</span>
                         <span>JavaScript</span>
+                        <span>GSAP &amp; Lenis</span>
                     </div>
-                    <button type="button" class="card-detail-btn" data-project="portfolio">View Details</button>
+                    <button type="button" class="card-detail-btn magnetic" data-project="portfolio">Inspect Project &rarr;</button>
                 </article>
             </div>
         </section>
 
-        <!-- Experience & Education Section -->
-        <section id="experience" class="section experience-section reveal">
-            <div class="section-title">
-                <p>EXPERIENCE &amp; EDUCATION</p>
-                <h2>My Journey</h2>
+        <!-- 05. Journey / Timeline -->
+        <section id="experience" class="section" data-chapter="05 / JOURNEY">
+            <div class="section-header">
+                <span class="chapter-tag">05 / JOURNEY</span>
+                <h2>Education &amp; <span class="serif-italic gradient-text">milestones</span>.</h2>
             </div>
 
-            <div class="timeline">
+            <div class="timeline-wrap">
+                <div class="timeline-line" aria-hidden="true">
+                    <div class="timeline-line-fill" id="timelineLineFill"></div>
+                </div>
+
                 <div class="timeline-item">
-                    <div class="timeline-year">2026 &ndash; 2030</div>
-                    <div class="timeline-content">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year mono">2026 &ndash; 2030</div>
+                    <div class="timeline-content tilt-card spotlight-card">
                         <h3>Mirai School of Technology</h3>
-                        <h4>B.Tech in CSE (AI/ML) &bull; 1st Year Student, Bangalore</h4>
+                        <h4>B.Tech in Computer Science &amp; Engineering (AI/ML) &bull; Bangalore</h4>
                         <p>
-                            Building a strong foundation in programming, data structures &amp; algorithms (C++ &amp; Python), mathematics, and artificial intelligence while shipping open-source and web projects.
+                            Building deep foundations in programming (C++, Python), data structures &amp; algorithms, mathematics, and artificial intelligence while shipping open-source projects.
                         </p>
                     </div>
                 </div>
 
                 <div class="timeline-item">
-                    <div class="timeline-year">2026 &ndash; Present</div>
-                    <div class="timeline-content">
-                        <h3>Web Development &amp; Open Source</h3>
-                        <h4>Self-Driven Projects</h4>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year mono">2026 &ndash; PRESENT</div>
+                    <div class="timeline-content tilt-card spotlight-card">
+                        <h3>Open Source &amp; Competitive Problem Solving</h3>
+                        <h4>GitHub &amp; LeetCode</h4>
                         <p>
-                            Designing and developing responsive interfaces with HTML, CSS, and JavaScript, and learning modern frontend workflows with Git and GitHub.
+                            Developing interactive web applications like &#9889; CodeQuest and sharpening algorithmic thinking on LeetCode (<a href="https://leetcode.com/u/sameer2308/" target="_blank" rel="noopener noreferrer" class="inline-link">@sameer2308</a>).
                         </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="section reveal">
-            <div class="section-title">
-                <p>GET IN TOUCH</p>
-                <h2>Let's build something together.</h2>
+        <!-- 06. Contact Section -->
+        <section id="contact" class="section" data-chapter="06 / CONTACT">
+            <div class="section-header">
+                <span class="chapter-tag">06 / CONTACT</span>
+                <h2>Let's build something <span class="serif-italic gradient-text">extraordinary</span>.</h2>
             </div>
 
-            <div class="contact-container">
-                <div class="contact-info">
+            <div class="contact-grid">
+                <div class="contact-left">
                     <p class="contact-intro">
-                        Whether you have a project idea, want to collaborate on hackathons, or just want to say hi, feel free to drop a message.
+                        I'm actively looking for internships, hackathons, and exciting open-source collaborations. Reach out directly or drop a message using the form.
                     </p>
 
                     <div class="contact-cards">
-                        <div class="contact-card">
+                        <a href="mailto:sameerkumariit21@gmail.com" class="contact-card spotlight-card">
                             <span>Email</span>
-                            <a href="mailto:sameerkumariit21@gmail.com">sameerkumariit21@gmail.com</a>
-                        </div>
-                        <div class="contact-card">
+                            <strong>sameerkumariit21@gmail.com &nearr;</strong>
+                        </a>
+                        <a href="https://www.linkedin.com/in/sameer-kumar-872aab284/" target="_blank" rel="noopener noreferrer" class="contact-card spotlight-card">
                             <span>LinkedIn</span>
-                            <a href="https://www.linkedin.com/in/sameer-kumar-872aab284/" target="_blank" rel="noopener noreferrer">linkedin.com/in/sameer-kumar-872aab284</a>
-                        </div>
-                        <div class="contact-card">
+                            <strong>sameer-kumar-872aab284 &nearr;</strong>
+                        </a>
+                        <a href="https://github.com/invincible2308" target="_blank" rel="noopener noreferrer" class="contact-card spotlight-card">
                             <span>GitHub</span>
-                            <a href="https://github.com/invincible2308" target="_blank" rel="noopener noreferrer">github.com/invincible2308</a>
-                        </div>
-                        <div class="contact-card">
+                            <strong>@invincible2308 &nearr;</strong>
+                        </a>
+                        <a href="https://leetcode.com/u/sameer2308/" target="_blank" rel="noopener noreferrer" class="contact-card spotlight-card">
                             <span>LeetCode</span>
-                            <a href="https://leetcode.com/u/sameer2308/" target="_blank" rel="noopener noreferrer">leetcode.com/u/sameer2308</a>
-                        </div>
+                            <strong>@sameer2308 &nearr;</strong>
+                        </a>
                     </div>
                 </div>
 
-                <form class="contact-form" id="contactForm" novalidate>
+                <form class="contact-form spotlight-card" id="contactForm" novalidate>
                     <div class="form-group">
                         <label for="name">Your Name</label>
                         <input type="text" id="name" name="name" placeholder="e.g. Alex Mercer" required>
@@ -381,10 +442,10 @@
 
                     <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="4" placeholder="Tell me about your project or opportunity..." required></textarea>
+                        <textarea id="message" name="message" rows="4" placeholder="Tell me about an internship, hackathon, or project..." required></textarea>
                     </div>
 
-                    <button type="submit" class="primary-btn submit-btn">Send Message</button>
+                    <button type="submit" class="primary-btn submit-btn magnetic">Send Message &rarr;</button>
                 </form>
             </div>
         </section>
@@ -393,9 +454,9 @@
     <!-- Footer -->
     <footer>
         <div class="footer-logo">
-            Sameer Kumar<span>.</span>
+            Sameer Kumar<span class="serif-dot">.</span>
         </div>
-        <p>Designed &amp; built with HTML, CSS &amp; JavaScript</p>
+        <p>Crafted with HTML5, CSS3, JS, GSAP &amp; Lenis</p>
         <div class="footer-links">
             <a href="#home">Home</a>
             <a href="#projects">Projects</a>
@@ -403,8 +464,18 @@
         </div>
     </footer>
 
-    <!-- Back to Top Button -->
-    <button class="back-to-top" id="backToTop" aria-label="Back to top">&uarr;</button>
+    <!-- Floating Lettra-inspired HUD Pill (Chapter + Theme Switcher) -->
+    <div class="floating-hud" aria-label="Page controls">
+        <span class="hud-chapter mono" id="hudChapter">01 / HERO</span>
+        <span class="hud-divider"></span>
+        <div class="theme-dots" role="group" aria-label="Accent color theme">
+            <button type="button" class="theme-dot active" data-theme-set="violet" title="Violet Glow" aria-label="Violet theme"></button>
+            <button type="button" class="theme-dot" data-theme-set="lime" title="Cyber Lime" aria-label="Lime theme"></button>
+            <button type="button" class="theme-dot" data-theme-set="cyan" title="Electric Cyan" aria-label="Cyan theme"></button>
+        </div>
+        <span class="hud-divider"></span>
+        <button type="button" class="hud-top-btn" id="backToTop" aria-label="Back to top">&uarr;</button>
+    </div>
 
     <!-- Project Details Modal -->
     <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
@@ -415,7 +486,7 @@
             <p id="modalDescription"></p>
             <div class="tech-stack" id="modalStack"></div>
             <div class="modal-actions">
-                <a href="#" target="_blank" rel="noopener noreferrer" class="primary-btn" id="modalRepoLink">View on GitHub</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="primary-btn" id="modalRepoLink">View Repository &nearr;</a>
             </div>
         </div>
     </div>
@@ -423,6 +494,10 @@
     <!-- Toast Notification -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <!-- GSAP + ScrollTrigger + Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
     <script src="Resume.js"></script>
 </body>
 
