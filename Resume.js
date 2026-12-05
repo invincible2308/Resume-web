@@ -239,69 +239,33 @@ document.addEventListener('DOMContentLoaded', () => {
         animate();
     }
 
-    // 4. Live Inspector Panel Controls
-    const inspectorToggle = document.getElementById('inspectorToggle');
-    const inspectorBody = document.getElementById('inspectorBody');
-    if (inspectorToggle && inspectorBody) {
-        inspectorToggle.addEventListener('click', () => {
-            const collapsed = inspectorBody.classList.toggle('collapsed');
-            inspectorToggle.textContent = collapsed ? '+' : '−';
-            inspectorToggle.setAttribute('aria-expanded', String(!collapsed));
-        });
-    }
+    // 4. Accent Color Theme Switcher (Website + 3D Scene)
+    const themeWaveColors = {
+        violet: 0xa855f7,
+        lime: 0xd9ff66,
+        cyan: 0x38bdf8
+    };
+    const themeDots = document.querySelectorAll('[data-theme-set]');
 
-    const trackingSlider = document.getElementById('trackingSlider');
-    const trackingVal = document.getElementById('trackingVal');
-    if (trackingSlider) {
-        trackingSlider.addEventListener('input', () => {
-            const val = `${trackingSlider.value}em`;
-            document.documentElement.style.setProperty('--type-tracking', val);
-            if (trackingVal) trackingVal.textContent = val;
-        });
-    }
-
-    const waveSlider = document.getElementById('waveSlider');
-    const waveVal = document.getElementById('waveVal');
-    if (waveSlider) {
-        waveSlider.addEventListener('input', () => {
-            waveAmp = parseFloat(waveSlider.value);
-            if (waveVal) waveVal.textContent = waveAmp.toFixed(1);
-        });
-    }
-
-    const wireframeBtn = document.getElementById('wireframeBtn');
-    if (wireframeBtn) {
-        wireframeBtn.addEventListener('click', () => {
-            isWireframe = !isWireframe;
-            wireframeBtn.classList.toggle('active', isWireframe);
-            wireframeBtn.textContent = `WIREFRAME: ${isWireframe ? 'ON' : 'OFF'}`;
-            if (threeCtx) {
-                threeCtx.planeMat.wireframe = isWireframe;
-                threeCtx.meshMat.wireframe = isWireframe;
-            }
-        });
-    }
-
-    const modeBtn = document.getElementById('modeBtn');
-    function applyMode(mode) {
-        document.body.setAttribute('data-mode', mode);
-        if (modeBtn) modeBtn.textContent = `MODE: ${mode.toUpperCase()}`;
-        if (threeCtx) {
-            const palette = sceneColors[mode] || sceneColors.obsidian;
-            threeCtx.scene.background.setHex(palette.bg);
-            threeCtx.scene.fog.color.setHex(palette.bg);
-            threeCtx.planeMat.color.setHex(palette.wave);
-            threeCtx.meshMat.color.setHex(palette.mesh);
-            threeCtx.moteMat.color.setHex(palette.particles);
+    function applyTheme(theme) {
+        document.body.setAttribute('data-theme', theme);
+        localStorage.setItem('sk_theme', theme);
+        themeDots.forEach((d) => d.classList.toggle('active', d.getAttribute('data-theme-set') === theme));
+        if (threeCtx && themeWaveColors[theme]) {
+            threeCtx.planeMat.color.setHex(themeWaveColors[theme]);
         }
     }
 
-    if (modeBtn) {
-        modeBtn.addEventListener('click', () => {
-            const next = document.body.getAttribute('data-mode') === 'obsidian' ? 'paper' : 'obsidian';
-            applyMode(next);
-        });
+    const savedTheme = localStorage.getItem('sk_theme');
+    if (savedTheme && themeWaveColors[savedTheme]) {
+        applyTheme(savedTheme);
     }
+
+    themeDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+            applyTheme(dot.getAttribute('data-theme-set'));
+        });
+    });
 
     // 5. GSAP Chapter Reveals
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
