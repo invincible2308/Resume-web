@@ -1,17 +1,15 @@
-# Sameer Kumar — Interactive Portfolio & Resume
+# Sameer Kumar — Spatial 3D Portfolio & Resume
 
-An animation-rich, dark-themed personal portfolio and resume website built with **HTML5**, **CSS3**, **vanilla JavaScript**, **GSAP + ScrollTrigger**, and **Lenis** smooth scrolling.
+A `lettra.dev`-inspired **3D WebGL spatial portfolio & editorial resume** built with **Three.js**, **GSAP + ScrollTrigger**, **Lenis** smooth scrolling, **HTML5**, **CSS3**, and **vanilla JavaScript**.
 
 Live Site: https://invincible2308.github.io/Resume-web/
 
-## Highlights & Motion Features
+## Spatial & Editorial Features
 
-- **Interactive Particle & Ripple Hero Canvas**: Custom HTML5 Canvas with cursor-reactive particle connections and click-triggered ripple waves.
-- **Orbital Tech Ring & Kinetic Typography**: Counter-rotating orbital skill badges around the `SK` core, paired with `Space Grotesk` + `Instrument Serif` italic display typography and an infinite marquee ticker.
-- **GSAP ScrollTrigger & Lenis**: Silky smooth wheel scrolling, staggered section/card reveals, and a scrubbed timeline progress line.
-- **3D Tilt & Spotlight Cards**: Cursor-reactive 3D perspective transforms (`rotateX` / `rotateY`) and radial spotlight borders across Bento, Skill, Project, and Timeline cards.
-- **Magnetic Buttons & Custom Cursor**: Interactive magnetic pull on CTAs and a smooth-lerp custom cursor ring on desktop.
-- **Floating Chapter HUD & Theme Switcher**: Live chapter indicator (`01 / HERO` → `06 / CONTACT`) with one-click accent switching (**Violet**, **Cyber Lime**, **Electric Cyan**).
+- **Full-Viewport Three.js WebGL Stage**: Real-time undulating 3D wave terrain, orbiting geometric polyhedra, and drifting light motes with mouse parallax.
+- **Continuous Float Timeline (`T = 0.00 / 5.00`)**: Smooth scroll-driven 3D camera fly-through across six chapters (`[00] Horizon` → `[05] Contact`).
+- **Live Scene & Typography Inspector**: Floating studio control panel to tweak headline **Tracking**, **Wave Amplitude**, toggle **Wireframe**, and switch between **Obsidian** (dark) and **Paper** (gallery light) modes in real time.
+- **Minimalist Editorial Spreads**: Asymmetric profile & specification sheet, filterable technical stack matrix, selected works ledger (`⚡ CodeQuest`), timeline, and direct contact dispatch.
 - **Downloadable Resume PDF**: Direct download of `Sameer_Kumar_Resume.pdf`.
 
 ## Project Structure
@@ -19,22 +17,9 @@ Live Site: https://invincible2308.github.io/Resume-web/
 ```text
 Resume-web/
 ├── index.html                # Entry redirect to Resume.html (for GitHub Pages)
-├── Resume.html               # Interactive portfolio & resume markup
-├── Resume.css                # 3D transforms, themes, orbital animations, and responsive layout
-├── Resume.js                 # GSAP, Lenis, Canvas particles, 3D tilt, filters, and modal logic
+├── Resume.html               # Spatial 3D portfolio & editorial resume markup
+├── Resume.css                # Obsidian/Paper themes, editorial layout, inspector UI
+├── Resume.js                 # Three.js 3D camera journey, GSAP, Lenis, and live controls
 ├── Sameer_Kumar_Resume.pdf   # Downloadable ATS-friendly resume PDF
 └── README.md                 # Project documentation
 ```
-
-## Getting Started
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/invincible2308/Resume-web.git
-   cd Resume-web
-   ```
-2. Open `Resume.html` in your browser or start a local server:
-   ```bash
-   python3 -m http.server 8000
-   ```
-   Then visit `http://localhost:8000`.
