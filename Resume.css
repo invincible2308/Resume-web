@@ -293,7 +293,8 @@ body::after {
 }
 
 .chapter {
-    max-width: 1240px;
+    width: 100%;
+    max-width: 1680px;
     margin: 0 auto;
     padding: 130px 4% 90px;
     border-bottom: 1px solid var(--line);
@@ -336,7 +337,8 @@ body::after {
 }
 
 .hero-center {
-    max-width: 920px;
+    width: 100%;
+    max-width: 100%;
     margin: 36px 0;
 }
 
@@ -414,7 +416,7 @@ body::after {
 }
 
 .hero-lead {
-    max-width: 580px;
+    max-width: 760px;
     font-size: 18px;
     color: var(--text-dim);
     margin-bottom: 34px;
