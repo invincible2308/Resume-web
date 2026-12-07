@@ -104,11 +104,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Lettra-style Three.js 3D Spatial Scene
     const canvas = document.getElementById('webglCanvas');
-    let waveAmp = 1.2;
+    let waveAmp = 1.75;
     let isWireframe = true;
     let sceneColors = {
-        obsidian: { bg: 0x08090c, wave: 0xd9ff66, mesh: 0x9296a3, particles: 0xf3f1ec },
-        paper: { bg: 0xf2efe9, wave: 0x4f46e5, mesh: 0x121316, particles: 0x4f46e5 }
+        obsidian: { bg: 0x08090c, wave: 0xd9ff66, mesh: 0xd9ff66, particles: 0xf3f1ec },
+        paper: { bg: 0xf2efe9, wave: 0x4f46e5, mesh: 0x4f46e5, particles: 0x4f46e5 }
     };
 
     let threeCtx = null;
@@ -120,13 +120,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(sceneColors.obsidian.bg);
-        scene.fog = new THREE.FogExp2(sceneColors.obsidian.bg, 0.042);
+        scene.fog = new THREE.FogExp2(sceneColors.obsidian.bg, 0.018);
 
-        const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 120);
-        camera.position.set(0, 4.5, 16);
+        const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 160);
+        camera.position.set(0, 3.8, 15);
 
         // 1. Undulating 3D Wireframe Terrain + Glowing Particle Ocean
-        const planeGeo = new THREE.PlaneGeometry(60, 60, 44, 44);
+        const planeGeo = new THREE.PlaneGeometry(66, 66, 48, 48);
         planeGeo.rotateX(-Math.PI / 2);
         const basePositions = Float32Array.from(planeGeo.attributes.position.array);
 
@@ -134,70 +134,73 @@ document.addEventListener('DOMContentLoaded', () => {
             color: sceneColors.obsidian.wave,
             wireframe: true,
             transparent: true,
-            opacity: 0.28
+            opacity: 0.45
         });
         const terrain = new THREE.Mesh(planeGeo, planeMat);
-        terrain.position.y = -2.8;
+        terrain.position.y = -1.9;
         scene.add(terrain);
 
         // Glowing Particle Wave Ocean (mirrors terrain vertices)
         const wavePointsMat = new THREE.PointsMaterial({
             color: sceneColors.obsidian.wave,
-            size: 0.14,
+            size: 0.25,
             transparent: true,
-            opacity: 0.85,
+            opacity: 0.95,
             blending: THREE.AdditiveBlending
         });
         const wavePoints = new THREE.Points(planeGeo, wavePointsMat);
-        wavePoints.position.y = -2.75;
+        wavePoints.position.y = -1.85;
         scene.add(wavePoints);
 
-        // 2. Floating Spatial Polyhedra & Orbital Rings
+        // 2. Floating Spatial Polyhedra & Gyroscope Orbital Rings
         const polyGroup = new THREE.Group();
         const meshMat = new THREE.MeshBasicMaterial({
             color: sceneColors.obsidian.mesh,
             wireframe: true,
             transparent: true,
-            opacity: 0.55
+            opacity: 0.65
         });
 
         const ringMat = new THREE.MeshBasicMaterial({
             color: sceneColors.obsidian.wave,
             wireframe: true,
             transparent: true,
-            opacity: 0.35
+            opacity: 0.6
         });
 
-        const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2, 1), meshMat);
-        ico.position.set(5.5, 2.0, 2);
+        const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(2.5, 1), meshMat);
+        ico.position.set(5.2, 1.8, 2);
 
-        const heroRing = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.04, 12, 72), ringMat);
-        heroRing.position.set(5.5, 2.0, 2);
+        const heroRing = new THREE.Mesh(new THREE.TorusGeometry(4.0, 0.07, 12, 80), ringMat);
+        heroRing.position.set(5.2, 1.8, 2);
 
-        const torus = new THREE.Mesh(new THREE.TorusKnotGeometry(1.5, 0.36, 96, 16), meshMat);
-        torus.position.set(-6.5, 1.8, -10);
+        const heroRing2 = new THREE.Mesh(new THREE.TorusGeometry(5.2, 0.05, 12, 80), ringMat);
+        heroRing2.position.set(5.2, 1.8, 2);
 
-        const oct = new THREE.Mesh(new THREE.OctahedronGeometry(1.9, 0), meshMat);
-        oct.position.set(6, 2.6, -22);
+        const torus = new THREE.Mesh(new THREE.TorusKnotGeometry(1.9, 0.42, 96, 16), meshMat);
+        torus.position.set(-6.0, 1.8, -9);
 
-        polyGroup.add(ico, heroRing, torus, oct);
+        const oct = new THREE.Mesh(new THREE.OctahedronGeometry(2.3, 0), meshMat);
+        oct.position.set(5.8, 2.4, -21);
+
+        polyGroup.add(ico, heroRing, heroRing2, torus, oct);
         scene.add(polyGroup);
 
         // 3. Swirling Starfield / Light Motes
-        const moteCount = 650;
+        const moteCount = 850;
         const motePos = new Float32Array(moteCount * 3);
         for (let i = 0; i < moteCount; i++) {
-            motePos[i * 3] = (Math.random() - 0.5) * 52;
-            motePos[i * 3 + 1] = Math.random() * 22 - 2;
-            motePos[i * 3 + 2] = (Math.random() - 0.5) * 60 - 8;
+            motePos[i * 3] = (Math.random() - 0.5) * 56;
+            motePos[i * 3 + 1] = Math.random() * 24 - 2;
+            motePos[i * 3 + 2] = (Math.random() - 0.5) * 64 - 8;
         }
         const moteGeo = new THREE.BufferGeometry();
         moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
         const moteMat = new THREE.PointsMaterial({
             color: sceneColors.obsidian.particles,
-            size: 0.1,
+            size: 0.2,
             transparent: true,
-            opacity: 0.65,
+            opacity: 0.85,
             blending: THREE.AdditiveBlending
         });
         const motes = new THREE.Points(moteGeo, moteMat);
@@ -207,16 +210,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const streakMat = new THREE.LineBasicMaterial({
             color: sceneColors.obsidian.wave,
             transparent: true,
-            opacity: 0.65
+            opacity: 0.9
         });
-        const streaks = Array.from({ length: 6 }, () => {
+        const streaks = Array.from({ length: 12 }, () => {
             const g = new THREE.BufferGeometry().setFromPoints([
                 new THREE.Vector3(0, 0, 0),
-                new THREE.Vector3(-2.4, 0.8, 0)
+                new THREE.Vector3(-4.2, 1.4, 0)
             ]);
             const line = new THREE.Line(g, streakMat);
-            line.position.set((Math.random() - 0.5) * 34, Math.random() * 12 + 1, -Math.random() * 30);
-            line.userData.speed = 0.14 + Math.random() * 0.18;
+            line.position.set((Math.random() - 0.5) * 38, Math.random() * 14 + 1, -Math.random() * 32);
+            line.userData.speed = 0.18 + Math.random() * 0.22;
             scene.add(line);
             return line;
         });
@@ -262,6 +265,10 @@ document.addEventListener('DOMContentLoaded', () => {
             heroRing.rotation.x = Math.PI / 3 + Math.sin(t * 0.4) * 0.25;
             heroRing.rotation.y = t * 0.45;
             heroRing.position.y = ico.position.y;
+
+            heroRing2.rotation.x = -Math.PI / 4 + Math.cos(t * 0.35) * 0.3;
+            heroRing2.rotation.z = -t * 0.35;
+            heroRing2.position.y = ico.position.y;
 
             torus.rotation.x = t * 0.22;
             torus.rotation.y = -t * 0.3;
@@ -318,6 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
             threeCtx.planeMat.color.setHex(hex);
             threeCtx.wavePointsMat.color.setHex(hex);
             threeCtx.ringMat.color.setHex(hex);
+            threeCtx.meshMat.color.setHex(hex);
             threeCtx.streakMat.color.setHex(hex);
         }
     }

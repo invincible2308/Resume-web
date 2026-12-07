@@ -175,11 +175,11 @@ body::before,
 body::after {
     content: "";
     position: fixed;
-    width: 520px;
-    height: 520px;
+    width: 540px;
+    height: 540px;
     border-radius: 50%;
-    filter: blur(150px);
-    opacity: 0.14;
+    filter: blur(125px);
+    opacity: 0.25;
     pointer-events: none;
     z-index: 1;
     background: var(--accent);
