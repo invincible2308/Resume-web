@@ -373,9 +373,15 @@ body::after {
 .frame-corner.bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-bottom-left-radius: 18px; }
 .frame-corner.br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 18px; }
 
+.typewrite-line {
+    display: block;
+    min-height: 1.14em;
+    white-space: nowrap;
+}
+
 .typewrite-word {
     display: inline-block;
-    min-width: 1ch;
+    min-width: 0;
 }
 
 .typewrite-cursor {
