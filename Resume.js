@@ -473,4 +473,102 @@ document.addEventListener('DOMContentLoaded', () => {
             contactForm.reset();
         });
     }
+
+    // 9. Interactive Cursor Follower & Glowing Particle Trail (Desktop)
+    const cursorCanvas = document.getElementById('cursorCanvas');
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+
+    if (cursorCanvas && cursorDot && cursorRing && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const cCtx = cursorCanvas.getContext('2d');
+        let cw = (cursorCanvas.width = window.innerWidth);
+        let ch = (cursorCanvas.height = window.innerHeight);
+
+        window.addEventListener('resize', () => {
+            cw = cursorCanvas.width = window.innerWidth;
+            ch = cursorCanvas.height = window.innerHeight;
+        });
+
+        let mx = cw / 2;
+        let my = ch / 2;
+        let rx = mx;
+        let ry = my;
+        const trailParticles = [];
+
+        function spawnCursorParticles(x, y, count, speedScale = 1) {
+            const accent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#d9ff66';
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = (0.4 + Math.random() * 1.4) * speedScale;
+                trailParticles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 1.5 + Math.random() * 2.5,
+                    alpha: 0.9,
+                    color: accent
+                });
+            }
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            mx = e.clientX;
+            my = e.clientY;
+            cursorDot.style.opacity = '1';
+            cursorRing.style.opacity = '1';
+            cursorDot.style.left = `${mx}px`;
+            cursorDot.style.top = `${my}px`;
+            spawnCursorParticles(mx, my, 2, 0.8);
+        });
+
+        window.addEventListener('mousedown', () => {
+            cursorRing.classList.add('clicked');
+            spawnCursorParticles(mx, my, 12, 2.2);
+        });
+
+        window.addEventListener('mouseup', () => {
+            cursorRing.classList.remove('clicked');
+        });
+
+        document.addEventListener('mouseleave', () => {
+            cursorDot.style.opacity = '0';
+            cursorRing.style.opacity = '0';
+        });
+
+        document.querySelectorAll('a, button, .work-item, .matrix-row, .contact-row').forEach((el) => {
+            el.addEventListener('mouseenter', () => cursorRing.classList.add('hovered'));
+            el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovered'));
+        });
+
+        function renderCursor() {
+            rx += (mx - rx) * 0.16;
+            ry += (my - ry) * 0.16;
+            cursorRing.style.left = `${rx}px`;
+            cursorRing.style.top = `${ry}px`;
+
+            cCtx.clearRect(0, 0, cw, ch);
+            for (let i = trailParticles.length - 1; i >= 0; i--) {
+                const p = trailParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.size *= 0.96;
+                p.alpha -= 0.032;
+
+                if (p.alpha <= 0.02 || p.size <= 0.2) {
+                    trailParticles.splice(i, 1);
+                    continue;
+                }
+
+                cCtx.beginPath();
+                cCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                cCtx.fillStyle = p.color;
+                cCtx.globalAlpha = p.alpha;
+                cCtx.fill();
+            }
+            cCtx.globalAlpha = 1;
+            requestAnimationFrame(renderCursor);
+        }
+        renderCursor();
+    }
 });
