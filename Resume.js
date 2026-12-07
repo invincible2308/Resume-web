@@ -579,4 +579,38 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         renderCursor();
     }
+
+    // 10. Hero Typewriter Word Effect
+    const typewriteEl = document.getElementById('typewriteWord');
+    if (typewriteEl) {
+        const words = ['intelligent', 'interactive', 'scalable', 'gamified'];
+        let wordIdx = 0;
+        let charIdx = words[0].length;
+        let deleting = true;
+
+        function tickTypewriter() {
+            const current = words[wordIdx];
+            if (deleting) {
+                charIdx--;
+                typewriteEl.textContent = current.slice(0, charIdx);
+                if (charIdx === 0) {
+                    deleting = false;
+                    wordIdx = (wordIdx + 1) % words.length;
+                    setTimeout(tickTypewriter, 320);
+                    return;
+                }
+                setTimeout(tickTypewriter, 55);
+            } else {
+                charIdx++;
+                typewriteEl.textContent = current.slice(0, charIdx);
+                if (charIdx === current.length) {
+                    deleting = true;
+                    setTimeout(tickTypewriter, 1800);
+                    return;
+                }
+                setTimeout(tickTypewriter, 85);
+            }
+        }
+        setTimeout(tickTypewriter, 1800);
+    }
 });

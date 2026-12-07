@@ -336,8 +336,63 @@ body::after {
 }
 
 .hero-center {
-    max-width: 880px;
-    margin: 40px 0;
+    max-width: 920px;
+    margin: 36px 0;
+}
+
+.hero-frame {
+    position: relative;
+    padding: 40px 44px;
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(255, 255, 255, 0.02);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hero-frame:hover {
+    border-color: var(--accent);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 32px rgba(255, 255, 255, 0.04);
+}
+
+.frame-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--accent);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.frame-corner.tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: 18px; }
+.frame-corner.tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; border-top-right-radius: 18px; }
+.frame-corner.bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-bottom-left-radius: 18px; }
+.frame-corner.br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 18px; }
+
+.typewrite-word {
+    display: inline-block;
+    min-width: 1ch;
+}
+
+.typewrite-cursor {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 300;
+    margin-left: 3px;
+    animation: blinkCursor 0.85s step-end infinite;
+}
+
+@keyframes blinkCursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@media (max-width: 640px) {
+    .hero-frame {
+        padding: 26px 22px;
+    }
 }
 
 .eyebrow {
