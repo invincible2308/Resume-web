@@ -613,4 +613,36 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         setTimeout(tickTypewriter, 1800);
     }
+
+    // 11. Prismatic Border-Beam & Holographic Card Glow Tracking
+    const glowTargets = document.querySelectorAll(
+        '.hero-frame, .spec-sheet, .matrix-row, .work-item, .ledger-row, .contact-row, .studio-form, .modal-card'
+    );
+    const tiltTargets = new Set(['spec-sheet', 'work-item', 'studio-form']);
+
+    glowTargets.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const angle = (Math.atan2(y - cy, x - cx) * 180) / Math.PI + 90;
+
+            card.style.setProperty('--gx', `${x}px`);
+            card.style.setProperty('--gy', `${y}px`);
+            card.style.setProperty('--g-angle', `${angle.toFixed(1)}deg`);
+
+            const shouldTilt = [...card.classList].some((cls) => tiltTargets.has(cls));
+            if (shouldTilt && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                const rotY = ((x - cx) / cx) * 3.5;
+                const rotX = ((cy - y) / cy) * 3.5;
+                card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+            }
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+        });
+    });
 });
