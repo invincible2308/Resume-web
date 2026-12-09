@@ -1,6 +1,6 @@
 # Sameer Kumar — Spatial 3D Portfolio & Resume
 
-A `lettra.dev`-inspired **3D WebGL spatial portfolio & editorial resume** built with **Three.js**, **GSAP + ScrollTrigger**, **Lenis** smooth scrolling, **HTML5**, **CSS3**, and **vanilla JavaScript**.
+A 3D WebGL spatial portfolio & editorial resume** built with **Three.js**, **GSAP + ScrollTrigger**, **Lenis** smooth scrolling, **HTML5**, **CSS3**, and **vanilla JavaScript**.
 
 Live Site: https://invincible2308.github.io/Resume-web/
 
