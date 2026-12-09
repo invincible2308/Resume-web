@@ -224,11 +224,18 @@ document.addEventListener('DOMContentLoaded', () => {
             return line;
         });
 
-        // Mouse Parallax
+        // Mouse Parallax & 3D Click Shockwaves
         const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+        const shockwaves = [];
         window.addEventListener('mousemove', (e) => {
             pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
             pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        window.addEventListener('mousedown', (e) => {
+            const nx = (e.clientX / window.innerWidth - 0.5) * 24;
+            const nz = camera.position.z - 14 + (e.clientY / window.innerHeight - 0.5) * 16;
+            shockwaves.push({ x: nx, z: nz, age: 0 });
         });
 
         window.addEventListener('resize', () => {
@@ -245,14 +252,28 @@ document.addEventListener('DOMContentLoaded', () => {
             pointer.x += (pointer.tx - pointer.x) * 0.05;
             pointer.y += (pointer.ty - pointer.y) * 0.05;
 
-            // Animate Terrain & Particle Ocean Waves
+            for (let s = shockwaves.length - 1; s >= 0; s--) {
+                shockwaves[s].age += 0.28;
+                if (shockwaves[s].age > 26) shockwaves.splice(s, 1);
+            }
+
+            // Animate Terrain & Particle Ocean Waves + 3D Shockwaves
             const pos = planeGeo.attributes.position;
             for (let i = 0; i < pos.count; i++) {
                 const bx = basePositions[i * 3];
                 const bz = basePositions[i * 3 + 2];
-                const wave =
+                let wave =
                     Math.sin(bx * 0.22 + t * 1.1) * waveAmp * 0.72 +
                     Math.cos(bz * 0.22 + t * 0.85) * waveAmp * 0.72;
+
+                for (let s = 0; s < shockwaves.length; s++) {
+                    const sw = shockwaves[s];
+                    const dist = Math.hypot(bx - sw.x, bz - sw.z);
+                    const ringDist = Math.abs(dist - sw.age);
+                    if (ringDist < 3.6) {
+                        wave += Math.cos((ringDist / 3.6) * Math.PI * 0.5) * (1 - sw.age / 26) * 2.4;
+                    }
+                }
                 pos.setY(i, wave);
             }
             pos.needsUpdate = true;
@@ -354,6 +375,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         gsap.utils.toArray('.chapter:not(.hero-chapter)').forEach((sec) => {
+            gsap.fromTo(
+                sec,
+                { scale: 0.96, opacity: 0.65 },
+                {
+                    scale: 1,
+                    opacity: 1,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: sec,
+                        start: 'top 90%',
+                        end: 'top 35%',
+                        scrub: true
+                    }
+                }
+            );
+
             gsap.from(sec.querySelectorAll('.section-heading, .spec-sheet, .work-item, .ledger-row, .studio-form'), {
                 y: 28,
                 opacity: 0,
@@ -364,6 +401,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     trigger: sec,
                     start: 'top 80%',
                     once: true
+                }
+            });
+        });
+
+        gsap.utils.toArray('.spec-sheet, .studio-form').forEach((panel) => {
+            gsap.to(panel, {
+                y: -26,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: panel,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true
                 }
             });
         });
@@ -645,4 +695,77 @@ document.addEventListener('DOMContentLoaded', () => {
             card.style.transform = '';
         });
     });
+
+    // 12. Cinematic Preloader Curtain
+    const preloader = document.getElementById('preloader');
+    const preloaderCount = document.getElementById('preloaderCount');
+    const preloaderBar = document.getElementById('preloaderBar');
+    if (preloader && preloaderCount && preloaderBar) {
+        let pct = 0;
+        const step = () => {
+            pct = Math.min(100, pct + Math.floor(Math.random() * 14) + 8);
+            preloaderCount.textContent = `${String(pct).padStart(2, '0')}%`;
+            preloaderBar.style.width = `${pct}%`;
+            if (pct < 100) {
+                setTimeout(step, 42);
+            } else {
+                setTimeout(() => preloader.classList.add('done'), 180);
+            }
+        };
+        step();
+    }
+
+    // 13. Magnetic Pull on Buttons & Nav Links
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.editorial-btn, .pdf-pill, .social-strip a, .top-jump').forEach((btn) => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const dx = (e.clientX - rect.left - rect.width / 2) * 0.28;
+                const dy = (e.clientY - rect.top - rect.height / 2) * 0.28;
+                btn.style.transform = `translate(${dx}px, ${dy}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = '';
+            });
+        });
+    }
+
+    // 14. Matrix / Hacker Text Scramble on Hover
+    const scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*';
+    document.querySelectorAll('.nav-item, .chapter-index, .eyebrow, .work-main h3').forEach((el) => {
+        const originalText = el.textContent;
+        let scrambleInterval = null;
+
+        el.addEventListener('mouseenter', () => {
+            let iter = 0;
+            clearInterval(scrambleInterval);
+            scrambleInterval = setInterval(() => {
+                el.textContent = originalText
+                    .split('')
+                    .map((ch, idx) => {
+                        if (ch === ' ' || idx < iter) return originalText[idx];
+                        return scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+                    })
+                    .join('');
+                iter += 0.6;
+                if (iter >= originalText.length) {
+                    clearInterval(scrambleInterval);
+                    el.textContent = originalText;
+                }
+            }, 22);
+        });
+    });
+
+    // 15. Kinetic Marquee Scroll Speed Boost
+    const marqueeInner = document.getElementById('marqueeInner');
+    if (marqueeInner) {
+        let boostTimer = null;
+        window.addEventListener('scroll', () => {
+            marqueeInner.style.animationDuration = '11s';
+            clearTimeout(boostTimer);
+            boostTimer = setTimeout(() => {
+                marqueeInner.style.animationDuration = '26s';
+            }, 220);
+        }, { passive: true });
+    }
 });
