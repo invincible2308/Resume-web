@@ -456,15 +456,17 @@ document.addEventListener('DOMContentLoaded', () => {
             description:
                 "CodeQuest is an open-source, gamified coding platform. It reimagines developer education through a retro 8-bit arcade aesthetic, complete with chunky pixel borders, the classic 'Press Start 2P' typography, interactive sound synthesis, and immersive RPG progression mechanics.",
             stack: ['TypeScript', 'CSS', 'JavaScript'],
-            repo: 'https://github.com/invincible2308/CommitCrew'
+            repo: 'https://github.com/invincible2308/CommitCrew',
+            demo: 'https://commit-crew-eight.vercel.app/'
         },
         portfolio: {
             tag: '3D WEBGL • PORTFOLIO',
             title: 'Spatial 3D Resume & Portfolio',
             description:
-                'A scroll-driven 3D WebGL portfolio built with Three.js, GSAP ScrollTrigger, and Lenis. Features a real-time undulating 3D wave terrain, camera fly-through chapters, floating Scene & Typography Inspector, Obsidian/Paper mode switch, and a downloadable PDF resume.',
+                'A scroll-driven 3D WebGL portfolio built with Three.js, GSAP ScrollTrigger, and Lenis. Features a real-time undulating 3D particle ocean, camera fly-through chapters, prismatic border-beam glow, accent theme switcher, and a downloadable PDF resume.',
             stack: ['Three.js', 'GSAP', 'Lenis', 'HTML/CSS/JS'],
-            repo: 'https://github.com/invincible2308/Resume-web'
+            repo: 'https://github.com/invincible2308/Resume-web',
+            demo: 'https://invincible2308.github.io/Resume-web/'
         }
     };
 
@@ -475,6 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalDescription = document.getElementById('modalDescription');
     const modalStack = document.getElementById('modalStack');
     const modalRepoLink = document.getElementById('modalRepoLink');
+    const modalDemoLink = document.getElementById('modalDemoLink');
 
     const closeModal = () => {
         if (modal) modal.hidden = true;
@@ -488,6 +491,10 @@ document.addEventListener('DOMContentLoaded', () => {
             modalTitle.textContent = info.title;
             modalDescription.textContent = info.description;
             modalRepoLink.href = info.repo;
+            if (modalDemoLink) {
+                modalDemoLink.href = info.demo || info.repo;
+                modalDemoLink.style.display = info.demo ? 'inline-flex' : 'none';
+            }
             modalStack.innerHTML = info.stack.map((s) => `<span>${s}</span>`).join('');
             modal.hidden = false;
         });
