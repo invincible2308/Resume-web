@@ -513,7 +513,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('name').value.trim();
             const email = document.getElementById('email').value.trim();
@@ -527,8 +528,43 @@ document.addEventListener('DOMContentLoaded', () => {
                 showToast('INVALID EMAIL ADDRESS');
                 return;
             }
-            showToast(`DISPATCHED — THANKS ${name.toUpperCase()}`);
-            contactForm.reset();
+
+            const originalLabel = submitBtn ? submitBtn.textContent : 'Send Message →';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'SENDING...';
+            }
+
+            try {
+                const res = await fetch('https://formsubmit.co/ajax/sameerkumariit21@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        message,
+                        _subject: `Portfolio Message from ${name}`,
+                        _captcha: 'false'
+                    })
+                });
+
+                if (!res.ok) throw new Error('Network response was not ok');
+                showToast(`SENT TO SAMEER — THANKS ${name.toUpperCase()}`);
+                contactForm.reset();
+            } catch {
+                showToast('OPENING EMAIL CLIENT...');
+                const subject = encodeURIComponent(`Portfolio Message from ${name}`);
+                const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+                window.location.href = `mailto:sameerkumariit21@gmail.com?subject=${subject}&body=${body}`;
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalLabel;
+                }
+            }
         });
     }
 
