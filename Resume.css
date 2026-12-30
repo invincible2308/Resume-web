@@ -541,6 +541,56 @@ body::after {
     margin-top: 24px;
 }
 
+.now-terminal {
+    margin-top: 22px;
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.now-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+}
+
+.now-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.now-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.now-key {
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+}
+
+.now-val {
+    color: var(--text);
+}
+
 .spec-sheet {
     background: var(--surface);
     backdrop-filter: blur(14px);

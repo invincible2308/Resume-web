@@ -1,16 +1,18 @@
 # Sameer Kumar — Spatial 3D Portfolio & Resume
 
-A 3D WebGL spatial portfolio & editorial resume** built with **Three.js**, **GSAP + ScrollTrigger**, **Lenis** smooth scrolling, **HTML5**, **CSS3**, and **vanilla JavaScript**.
+A `lettra.dev`-inspired **3D WebGL spatial portfolio & editorial resume** built with **Three.js**, **GSAP + ScrollTrigger**, **Lenis** smooth scrolling, **HTML5**, **CSS3**, and **vanilla JavaScript**.
 
 Live Site: https://invincible2308.github.io/Resume-web/
 
-## Spatial & Editorial Features
+## Features
 
-- **Full-Viewport Three.js WebGL Stage**: Real-time undulating 3D wave terrain, orbiting geometric polyhedra, and drifting light motes with mouse parallax.
-- **Continuous Float Timeline (`T = 0.00 / 5.00`)**: Smooth scroll-driven 3D camera fly-through across six chapters (`[00] Horizon` → `[05] Contact`).
-- **Live Scene & Typography Inspector**: Floating studio control panel to tweak headline **Tracking**, **Wave Amplitude**, toggle **Wireframe**, and switch between **Obsidian** (dark) and **Paper** (gallery light) modes in real time.
-- **Minimalist Editorial Spreads**: Asymmetric profile & specification sheet, filterable technical stack matrix, selected works ledger (`⚡ CodeQuest`), timeline, and direct contact dispatch.
-- **Downloadable Resume PDF**: Direct download of `Sameer_Kumar_Resume.pdf`.
+- **Full-Viewport Three.js WebGL Stage**: Real-time undulating 3D particle ocean, wireframe terrain, dual gyroscope orbital rings, drifting starfield, shooting light streaks, and 3D click shockwaves.
+- **Interactive Cursor & Prismatic Card Glow**: Custom cursor follower with a glowing particle trail, plus cursor-aimed prismatic border beams (`conic-gradient`) and holographic spotlights on every card.
+- **Command Palette (`⌘K` / `Ctrl+K`)**: Keyboard-first quick-launcher to jump to any chapter, switch accent themes (**Cyber Lime**, **Violet Glow**, **Electric Cyan**), download the PDF resume, or open external links.
+- **Live GitHub Telemetry & Contributions Heatmap**: Real-time public repo count, followers, last update date, and a theme-matched 53-week contribution heatmap.
+- **Working Contact Form**: Integrated with FormSubmit (`mailto:` fallback) for direct message delivery.
+- **Currently Learning & Specification Sheet**: Highlights active focus (**DSA in C++**, **JavaScript**, **React**) alongside Mirai School of Technology details (`2026–2030`).
+- **Downloadable Resume PDF**: Up-to-date ATS-friendly `Sameer_Kumar_Resume.pdf`.
 
 ## Project Structure
 
@@ -18,8 +20,8 @@ Live Site: https://invincible2308.github.io/Resume-web/
 Resume-web/
 ├── index.html                # Entry redirect to Resume.html (for GitHub Pages)
 ├── Resume.html               # Spatial 3D portfolio & editorial resume markup
-├── Resume.css                # Obsidian/Paper themes, editorial layout, inspector UI
-├── Resume.js                 # Three.js 3D camera journey, GSAP, Lenis, and live controls
+├── Resume.css                # Themes, prismatic card glow, preloader, heatmap & layout
+├── Resume.js                 # Three.js, GSAP, Lenis, Cmd+K palette, GitHub API & form
 ├── Sameer_Kumar_Resume.pdf   # Downloadable ATS-friendly resume PDF
 └── README.md                 # Project documentation
 ```
