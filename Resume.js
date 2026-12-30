@@ -103,6 +103,8 @@ document.addEventListener('DOMContentLoaded', () => {
     updateScrollState();
 
     // 3. Lettra-style Three.js 3D Spatial Scene
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.innerWidth < 768;
     const canvas = document.getElementById('webglCanvas');
     let waveAmp = 1.75;
     let isWireframe = true;
@@ -186,8 +188,8 @@ document.addEventListener('DOMContentLoaded', () => {
         polyGroup.add(ico, heroRing, heroRing2, torus, oct);
         scene.add(polyGroup);
 
-        // 3. Swirling Starfield / Light Motes
-        const moteCount = 850;
+        // 3. Swirling Starfield / Light Motes (scaled for mobile battery/perf)
+        const moteCount = isMobile ? 300 : 850;
         const motePos = new Float32Array(moteCount * 3);
         for (let i = 0; i < moteCount; i++) {
             motePos[i * 3] = (Math.random() - 0.5) * 56;
@@ -212,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
             transparent: true,
             opacity: 0.9
         });
-        const streaks = Array.from({ length: 12 }, () => {
+        const streaks = Array.from({ length: isMobile ? 5 : 12 }, () => {
             const g = new THREE.BufferGeometry().setFromPoints([
                 new THREE.Vector3(0, 0, 0),
                 new THREE.Vector3(-4.2, 1.4, 0)
@@ -324,7 +326,9 @@ document.addEventListener('DOMContentLoaded', () => {
             camera.lookAt(pointer.x * 1.5, 0.5 - scrollNorm * 1.2, camera.position.z - 12);
 
             renderer.render(scene, camera);
-            requestAnimationFrame(animate);
+            if (!prefersReducedMotion) {
+                requestAnimationFrame(animate);
+            }
         }
         animate();
     }

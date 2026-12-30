@@ -1200,6 +1200,26 @@ body::after {
     100% { transform: translateX(-50%); }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after,
+    .marquee-inner,
+    .typewrite-cursor {
+        animation: none !important;
+    }
+
+    .preloader {
+        transition: none !important;
+    }
+
+    .hero-frame,
+    .spec-sheet,
+    .work-item,
+    .studio-form {
+        transform: none !important;
+    }
+}
+
 /* Responsive */
 @media (max-width: 960px) {
     .studio-nav {
