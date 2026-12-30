@@ -815,4 +815,146 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 220);
         }, { passive: true });
     }
+
+    // 16. Interactive Command Palette (Cmd+K / Ctrl+K)
+    const cmdPalette = document.getElementById('cmdPalette');
+    const cmdTrigger = document.getElementById('cmdTrigger');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdList = document.getElementById('cmdList');
+
+    if (cmdPalette && cmdInput && cmdList) {
+        const jumpTo = (sel) => {
+            const el = document.querySelector(sel);
+            if (!el) return;
+            if (lenis) lenis.scrollTo(el, { offset: -20 });
+            else el.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        const commands = [
+            { label: 'Jump to [00] Horizon', cat: 'SECTION', action: () => jumpTo('#chapter-0') },
+            { label: 'Jump to [01] Profile', cat: 'SECTION', action: () => jumpTo('#chapter-1') },
+            { label: 'Jump to [02] Technical Stack', cat: 'SECTION', action: () => jumpTo('#chapter-2') },
+            { label: 'Jump to [03] Selected Works', cat: 'SECTION', action: () => jumpTo('#chapter-3') },
+            { label: 'Jump to [04] Journey', cat: 'SECTION', action: () => jumpTo('#chapter-4') },
+            { label: 'Jump to [05] Contact', cat: 'SECTION', action: () => jumpTo('#chapter-5') },
+            {
+                label: 'Download Resume PDF',
+                cat: 'ACTION',
+                action: () => {
+                    const a = document.createElement('a');
+                    a.href = 'Sameer_Kumar_Resume.pdf';
+                    a.download = 'Sameer_Kumar_Resume.pdf';
+                    a.click();
+                    showToast('DOWNLOADING RESUME PDF...');
+                }
+            },
+            {
+                label: 'Copy Email (sameerkumariit21@gmail.com)',
+                cat: 'ACTION',
+                action: async () => {
+                    try {
+                        await navigator.clipboard.writeText('sameerkumariit21@gmail.com');
+                        showToast('COPIED: sameerkumariit21@gmail.com');
+                    } catch {
+                        showToast('EMAIL: sameerkumariit21@gmail.com');
+                    }
+                }
+            },
+            { label: 'Open ⚡ CodeQuest Live Demo', cat: 'LINK', action: () => window.open('https://commit-crew-eight.vercel.app/', '_blank', 'noopener') },
+            { label: 'Open GitHub (@invincible2308)', cat: 'LINK', action: () => window.open('https://github.com/invincible2308', '_blank', 'noopener') },
+            { label: 'Open LinkedIn Profile', cat: 'LINK', action: () => window.open('https://www.linkedin.com/in/sameer-kumar-872aab284/', '_blank', 'noopener') },
+            { label: 'Open LeetCode (@sameer2308)', cat: 'LINK', action: () => window.open('https://leetcode.com/u/sameer2308/', '_blank', 'noopener') },
+            { label: 'Theme: Cyber Lime', cat: 'THEME', action: () => applyTheme('lime') },
+            { label: 'Theme: Violet Glow', cat: 'THEME', action: () => applyTheme('violet') },
+            { label: 'Theme: Electric Cyan', cat: 'THEME', action: () => applyTheme('cyan') }
+        ];
+
+        let filtered = [...commands];
+        let selectedIdx = 0;
+
+        function renderCommands() {
+            if (!filtered.length) {
+                cmdList.innerHTML = '<li class="cmd-empty mono">NO MATCHING COMMANDS</li>';
+                return;
+            }
+            cmdList.innerHTML = filtered
+                .map(
+                    (cmd, idx) =>
+                        `<li class="cmd-item ${idx === selectedIdx ? 'selected' : ''}" data-cmd-idx="${idx}" role="option">
+                            <span>${cmd.label}</span>
+                            <span class="cmd-item-cat mono">${cmd.cat}</span>
+                        </li>`
+                )
+                .join('');
+
+            cmdList.querySelectorAll('.cmd-item').forEach((item) => {
+                item.addEventListener('click', () => {
+                    const idx = Number(item.getAttribute('data-cmd-idx'));
+                    runCommand(idx);
+                });
+            });
+        }
+
+        function openPalette() {
+            cmdPalette.hidden = false;
+            cmdInput.value = '';
+            filtered = [...commands];
+            selectedIdx = 0;
+            renderCommands();
+            setTimeout(() => cmdInput.focus(), 10);
+        }
+
+        function closePalette() {
+            cmdPalette.hidden = true;
+        }
+
+        function runCommand(idx) {
+            const cmd = filtered[idx];
+            if (!cmd) return;
+            closePalette();
+            cmd.action();
+        }
+
+        if (cmdTrigger) cmdTrigger.addEventListener('click', openPalette);
+
+        cmdPalette.addEventListener('click', (e) => {
+            if (e.target === cmdPalette) closePalette();
+        });
+
+        cmdInput.addEventListener('input', () => {
+            const q = cmdInput.value.trim().toLowerCase();
+            filtered = commands.filter((c) => c.label.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q));
+            selectedIdx = 0;
+            renderCommands();
+        });
+
+        cmdInput.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (filtered.length) {
+                    selectedIdx = (selectedIdx + 1) % filtered.length;
+                    renderCommands();
+                }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (filtered.length) {
+                    selectedIdx = (selectedIdx - 1 + filtered.length) % filtered.length;
+                    renderCommands();
+                }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                runCommand(selectedIdx);
+            } else if (e.key === 'Escape') {
+                closePalette();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                if (cmdPalette.hidden) openPalette();
+                else closePalette();
+            }
+        });
+    }
 });

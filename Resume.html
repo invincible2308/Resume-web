@@ -62,6 +62,7 @@
         </nav>
 
         <div class="header-actions">
+            <button type="button" class="cmd-trigger mono" id="cmdTrigger" title="Command Palette (Cmd+K / Ctrl+K)" aria-label="Open Command Palette">&#8984;K</button>
             <a href="Sameer_Kumar_Resume.pdf" download="Sameer_Kumar_Resume.pdf" class="pdf-pill mono">
                 RESUME.PDF &darr;
             </a>
@@ -450,6 +451,23 @@
                     id="modalRepoLink">Open Repository &nearr;</a>
                 <a href="#" target="_blank" rel="noopener noreferrer" class="editorial-btn primary"
                     id="modalDemoLink">Live Demo &nearr;</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Command Palette (Cmd+K / Ctrl+K) -->
+    <div class="cmd-overlay" id="cmdPalette" role="dialog" aria-modal="true" aria-label="Command Palette" hidden>
+        <div class="cmd-box">
+            <div class="cmd-search-row">
+                <span class="mono cmd-prompt">&gt;_</span>
+                <input type="text" id="cmdInput" class="cmd-input mono" placeholder="Type a command or jump to section..." autocomplete="off">
+                <kbd class="mono cmd-esc">ESC</kbd>
+            </div>
+            <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+            <div class="cmd-foot mono">
+                <span>&uarr;&darr; NAVIGATE</span>
+                <span>&crarr; RUN</span>
+                <span>ESC CLOSE</span>
             </div>
         </div>
     </div>
