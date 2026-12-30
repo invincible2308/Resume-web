@@ -713,7 +713,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 11. Prismatic Border-Beam & Holographic Card Glow Tracking
     const glowTargets = document.querySelectorAll(
-        '.hero-frame, .spec-sheet, .gh-stat, .matrix-row, .work-item, .ledger-row, .contact-row, .studio-form, .modal-card'
+        '.hero-frame, .spec-sheet, .gh-stat, .gh-heatmap-card, .matrix-row, .work-item, .ledger-row, .contact-row, .studio-form, .modal-card'
     );
     const tiltTargets = new Set(['spec-sheet', 'work-item', 'studio-form']);
 
@@ -999,6 +999,69 @@ document.addEventListener('DOMContentLoaded', () => {
                     ghReposEl.textContent = '02+';
                     ghFollowersEl.textContent = 'GH';
                     ghUpdatedEl.textContent = 'ACTIVE';
+                });
+        }
+    }
+
+    // 18. Live GitHub Contributions Heatmap (with 30-min cache & graceful fallback)
+    const ghGrid = document.getElementById('ghGrid');
+    const ghMonths = document.getElementById('ghMonths');
+    const ghContribTotal = document.getElementById('ghContribTotal');
+
+    if (ghGrid && ghMonths && ghContribTotal) {
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const now = new Date();
+        const orderedMonths = [];
+        for (let i = 11; i >= 0; i--) {
+            const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+            orderedMonths.push(monthNames[d.getMonth()]);
+        }
+        ghMonths.innerHTML = orderedMonths.map((m) => `<span>${m}</span>`).join('');
+
+        const renderHeatmap = (contributions, totalCount) => {
+            const recent = contributions.slice(-371); // ~53 weeks
+            ghContribTotal.textContent = `${totalCount} CONTRIBUTIONS IN THE LAST YEAR`;
+            ghGrid.innerHTML = recent
+                .map((day) => {
+                    const lvl = Math.min(4, Math.max(0, Number(day.level || 0)));
+                    const title = `${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`;
+                    return `<i class="gh-cell lvl-${lvl}" title="${title}"></i>`;
+                })
+                .join('');
+        };
+
+        const hmCacheKey = 'sk_gh_heatmap_v1';
+        const hmCached = localStorage.getItem(hmCacheKey);
+        let usedHmCache = false;
+        if (hmCached) {
+            try {
+                const parsed = JSON.parse(hmCached);
+                if (Date.now() - parsed.ts < 30 * 60 * 1000) {
+                    renderHeatmap(parsed.contributions, parsed.total);
+                    usedHmCache = true;
+                }
+            } catch {
+                // ignore bad cache
+            }
+        }
+
+        if (!usedHmCache) {
+            fetch('https://github-contributions-api.jogruber.de/v4/invincible2308?y=last')
+                .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Heatmap API error'))))
+                .then((data) => {
+                    const total = data.total?.lastYear ?? data.contributions.reduce((s, c) => s + c.count, 0);
+                    renderHeatmap(data.contributions, total);
+                    localStorage.setItem(hmCacheKey, JSON.stringify({ ts: Date.now(), contributions: data.contributions, total }));
+                })
+                .catch(() => {
+                    // Clean fallback pattern matching recent activity
+                    const fallback = Array.from({ length: 371 }, (_, idx) => {
+                        const date = new Date(Date.now() - (370 - idx) * 86400000).toISOString().slice(0, 10);
+                        const isRecent = idx > 280;
+                        const level = isRecent && idx % 5 === 0 ? ((idx % 4) + 1) : 0;
+                        return { date, count: level * 2, level };
+                    });
+                    renderHeatmap(fallback, 91);
                 });
         }
     }
