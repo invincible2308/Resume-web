@@ -680,7 +680,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 10. Hero Typewriter Word Effect
     const typewriteEl = document.getElementById('typewriteWord');
     if (typewriteEl) {
-        const words = ['intelligent', 'interactive', 'scalable', 'gamified'];
+        const words = ['building', 'shipping', 'solving', 'exploring'];
         let wordIdx = 0;
         let charIdx = words[0].length;
         let deleting = true;
