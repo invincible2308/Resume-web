@@ -713,7 +713,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 11. Prismatic Border-Beam & Holographic Card Glow Tracking
     const glowTargets = document.querySelectorAll(
-        '.hero-frame, .spec-sheet, .matrix-row, .work-item, .ledger-row, .contact-row, .studio-form, .modal-card'
+        '.hero-frame, .spec-sheet, .gh-stat, .matrix-row, .work-item, .ledger-row, .contact-row, .studio-form, .modal-card'
     );
     const tiltTargets = new Set(['spec-sheet', 'work-item', 'studio-form']);
 
@@ -956,5 +956,50 @@ document.addEventListener('DOMContentLoaded', () => {
                 else closePalette();
             }
         });
+    }
+
+    // 17. Live GitHub Stats Strip (with 15-min localStorage cache)
+    const ghReposEl = document.getElementById('ghRepos');
+    const ghFollowersEl = document.getElementById('ghFollowers');
+    const ghUpdatedEl = document.getElementById('ghUpdated');
+
+    if (ghReposEl && ghFollowersEl && ghUpdatedEl) {
+        const renderGhStats = (data) => {
+            ghReposEl.textContent = String(data.public_repos ?? '--').padStart(2, '0');
+            ghFollowersEl.textContent = String(data.followers ?? '--').padStart(2, '0');
+            if (data.updated_at) {
+                const d = new Date(data.updated_at);
+                ghUpdatedEl.textContent = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase();
+            }
+        };
+
+        const cacheKey = 'sk_gh_stats_v1';
+        const cached = localStorage.getItem(cacheKey);
+        let usedCache = false;
+        if (cached) {
+            try {
+                const parsed = JSON.parse(cached);
+                if (Date.now() - parsed.ts < 15 * 60 * 1000) {
+                    renderGhStats(parsed.data);
+                    usedCache = true;
+                }
+            } catch {
+                // ignore bad cache
+            }
+        }
+
+        if (!usedCache) {
+            fetch('https://api.github.com/users/invincible2308')
+                .then((res) => (res.ok ? res.json() : Promise.reject(new Error('GitHub API error'))))
+                .then((data) => {
+                    renderGhStats(data);
+                    localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data }));
+                })
+                .catch(() => {
+                    ghReposEl.textContent = '02+';
+                    ghFollowersEl.textContent = 'GH';
+                    ghUpdatedEl.textContent = 'ACTIVE';
+                });
+        }
     }
 });

@@ -1014,6 +1014,7 @@ body::after {
 /* Unique Prismatic Border-Beam & Dual-Frequency Holographic Card Glow */
 .hero-frame,
 .spec-sheet,
+.gh-stat,
 .matrix-row,
 .work-item,
 .ledger-row,
@@ -1026,6 +1027,7 @@ body::after {
 
 .hero-frame::before,
 .spec-sheet::before,
+.gh-stat::before,
 .matrix-row::before,
 .work-item::before,
 .ledger-row::before,
@@ -1058,6 +1060,7 @@ body::after {
 
 .hero-frame::after,
 .spec-sheet::after,
+.gh-stat::after,
 .matrix-row::after,
 .work-item::after,
 .ledger-row::after,
@@ -1079,6 +1082,7 @@ body::after {
 
 .hero-frame:hover::before,
 .spec-sheet:hover::before,
+.gh-stat:hover::before,
 .matrix-row:hover::before,
 .work-item:hover::before,
 .ledger-row:hover::before,
@@ -1087,6 +1091,7 @@ body::after {
 .modal-card:hover::before,
 .hero-frame:hover::after,
 .spec-sheet:hover::after,
+.gh-stat:hover::after,
 .matrix-row:hover::after,
 .work-item:hover::after,
 .ledger-row:hover::after,
@@ -1341,6 +1346,45 @@ body::after {
     font-size: 10px;
     color: var(--text-dim);
     letter-spacing: 0.08em;
+}
+
+/* Live GitHub Telemetry Strip */
+.github-telemetry {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.gh-stat {
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gh-label {
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+}
+
+.gh-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+}
+
+@media (max-width: 760px) {
+    .github-telemetry {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Responsive */
